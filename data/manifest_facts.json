@@ -12,7 +12,7 @@
     "src/F303-master/firmware_common.h": "0.5.2.0"
    },
    "tests_present": true,
-   "unreleased_entries": 7
+   "unreleased_entries": 8
   },
   "URTC-COMMON": {
    "changelog_head": "0.3.2",
@@ -26,7 +26,7 @@
     "pyproject.toml": "0.3.2"
    },
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 5
   },
   "URTC-DEVTOOLS": {
    "changelog_head": "0.0.9",
@@ -68,21 +68,21 @@
     "flasher_config.py": "0.6.1"
    },
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "URTC-GATEWAY": {
-   "changelog_head": "0.1.1",
+   "changelog_head": "0.1.2",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
    "latest_release": "v0.1.1",
-   "manifest_version": "0.1.1",
+   "manifest_version": "0.1.2",
    "maturity": "scaffolding",
    "native": {
-    "pyproject.toml": "0.1.1"
+    "pyproject.toml": "0.1.2"
    },
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 0
   },
   "URTC-SMART-RACK": {
    "changelog_head": "0.2.9",
@@ -96,21 +96,21 @@
     "src/firmware_common.h": "0.2.9.0"
    },
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 4
   },
   "URTC-TESTER": {
-   "changelog_head": "0.5.9",
+   "changelog_head": "0.6.0",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
    "latest_release": "v0.5.9",
-   "manifest_version": "0.5.9",
+   "manifest_version": "0.6.0",
    "maturity": "functional",
    "native": {
-    "tester_config.py": "0.5.9"
+    "tester_config.py": "0.6.0"
    },
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 0
   },
   "URTC-UPDATER": {
    "changelog_head": "0.3.4",
@@ -124,7 +124,7 @@
     "pyproject.toml": "0.3.4"
    },
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 5
   },
   "URTC-VISION-TOOL": {
    "changelog_head": "0.2.3",
@@ -138,7 +138,7 @@
     "src/firmware_common.h": "0.2.3.0"
    },
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "URTC-WEB-STUDIO": {
    "changelog_head": "0.5.5",
@@ -152,7 +152,7 @@
     "package.json": "0.5.5"
    },
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 4
   }
  }
 }

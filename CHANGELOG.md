@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The number of tests is measured by the runners:** a weekly workflow measures every repository of the family with `tools/test_count_reader.py` (pytest and unittest collection, the web suite, the host assertions of the firmware), keeps the report as an artifact, writes the exact numbers into `data/glance.json` in one pull request and fails when a README says another number; `data/test_counts_spec.json` says which suites a documented number adds up.
+
 - **The summary data match the READMEs again:** the test counts of the gateway, the rack, the tester and the updater follow their READMEs, and three README lines about the 10 A design aim of the expansion driver, the host tests of the rack and the package check of the updater are on the reviewed list.
 
 - The firmware has 88 C host suites in the summary data (it said 87).

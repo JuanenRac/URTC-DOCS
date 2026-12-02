@@ -129,10 +129,12 @@ def count_python(repo: Path, spec: dict) -> int | None:
         return None
     probe = run([sys.executable, "-c", "import pytest"], repo)
     total = None
-    if probe and probe.returncode == 0:
+    if spec.get("runner") == "unittest" and len(targets) == 1:   # the documented command is unittest: its discovery is the number
+        total = count_unittest(repo, targets[0], spec.get("pattern", "test*.py"))
+    elif probe and probe.returncode == 0:
         total = count_pytest_many(repo, targets)
     if total is None and len(targets) == 1:
-        total = count_unittest(repo, targets[0])
+        total = count_unittest(repo, targets[0], spec.get("pattern", "test*.py"))
     if total is None:
         return None
     for start, pattern in spec.get("extra_unittest", []):
@@ -337,6 +339,11 @@ def spec_from_glance(path: str) -> dict:
             explicit = folder.group(1) if folder else start.group(1) if start else None
             if explicit:   # a command that names no folder runs everything: the folders are found
                 one["pytest_dir"] = explicit
+            if "unittest" in command:
+                one["runner"] = "unittest"
+                pattern = re.search(r"-p '?([^' ]+)'?", command)
+                if pattern:
+                    one["pattern"] = pattern.group(1)
         if one:
             spec[name] = one
     return spec

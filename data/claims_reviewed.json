@@ -17,17 +17,16 @@
    "3b51dde5cb64": "Every asset of an official release also carries a detached Ed25519 release signature ( , public key in ); the ",
    "468b7872a05f": "The bootloader checks the backup slot's size, computes its CRC32 and checks the Ed25519 record against what th",
    "8cfc16a3a3e7": "The bootloader holds only public keys, so reading it gives nobody the power to sign; the official key table ho",
+   "c15a483175c5": "For NEMA 23/34 at their full rated torque, a TMC5160 on the expansion connector (see below) is meant for up to",
    "cdd84258c26d": "PCB Advanced Inspection: thermal imaging (MLX9064x-family array - all 3 family members, MLX90640/MLX90641/MLX9",
    "e0a74fc4971e": "The table of the official build holds the public release image-signing keys (the current one and a reserved ne",
    "fab5f62863cd": "Signature."
   },
   "URTC-FLASHER": {
-   "3514c6d17b9f": "The manifest carries the version, the and, for application images, the value the bootloader expects (a shared-",
    "381567d36264": "It implements the exact bootloader protocol from (in the sibling URTC repository this tool implements against ",
    "547042fd0bda": "Deliberately installing an older version: the bootloader normally rejects a validly-signed image if it declare",
    "7d01ac50f111": "Jump to: Overview · Architecture · Features · Security · Interfaces · Configuration · Quick start · Testing · ",
    "83c845f842c3": "Whichever source is active gets logged at startup, so it's always visible which values a given session actuall",
-   "964dc47be6ef": "The memory-map and HardwareID overrides only apply to the main board's own constants (the one exception is , t",
    "98447526f95c": "Every file is checked against the release signature ( , Ed25519) and its digests before it is used.",
    "ba6641219657": "The main-board bootloader verifies an Ed25519 record of the image ( ) against a table of public keys and holds",
    "d73bf04a3b42": "The main-board bootloader verifies an Ed25519 record of the image against a table of public keys and holds no ",
@@ -44,6 +43,7 @@
    "fef1ef7878a4": "Every message the peer sends is one JSON object per line: . is the first 16 bytes of HMAC-SHA256, with the key"
   },
   "URTC-SMART-RACK": {
+   "095a2ae87bf0": "The host tests are C programs in (802 checks in 24 files) compiled and run with the computer's own C compiler,",
    "d55d1ce35e89": "Jump to: Overview · Architecture · Security · Interfaces · Quick start · Testing · Structure · Related"
   },
   "URTC-TESTER": {
@@ -54,6 +54,7 @@
    "69381d120c8a": "Maturity | Established",
    "6fe3075c1a89": "Jump to: Overview · Architecture · Security · Interfaces · Quick start · Testing · Troubleshooting · Structure",
    "a650c5b9d252": "Updates | 🟡 | Installs from signed packages with a rollback; tried on a PC only.",
+   "b9d980934843": "A package that was tampered with | A package is accepted only if its size, its SHA-256 and its Ed25519 signatu",
    "faefd31a46ba": "The Packages window: the programs of the family that a release publishes as a signed package, each checking it"
   },
   "URTC-WEB-STUDIO": {
@@ -78,6 +79,19 @@
     "URTC:15e41c4204cc",
     "URTC:8cfc16a3a3e7",
     "URTC:e0a74fc4971e"
+   ]
+  },
+  {
+   "reviewer": "URTC-5",
+   "commits": {
+    "URTC": "f13dd2c22aef1fb4d1179c4ddd029413b606b288",
+    "URTC-SMART-RACK": "f56c6500597318e1886998df275fa341c62e433c",
+    "URTC-UPDATER": "115d3678cdb16fb442eecc90d60ce3640d08ae53"
+   },
+   "added": [
+    "URTC-SMART-RACK:095a2ae87bf0",
+    "URTC-UPDATER:b9d980934843",
+    "URTC:c15a483175c5"
    ]
   }
  ]

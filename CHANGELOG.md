@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The summary data match the READMEs again:** the test counts of the gateway, the rack, the tester and the updater follow their READMEs, and three README lines about the 10 A design aim of the expansion driver, the host tests of the rack and the package check of the updater are on the reviewed list.
+
 - The firmware has 88 C host suites in the summary data (it said 87).
 
 - **The capability matrix and the threat model say which key signs the published images:** they still said the official images were signed with the development key.

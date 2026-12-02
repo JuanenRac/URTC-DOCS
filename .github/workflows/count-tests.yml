@@ -1,0 +1,129 @@
+# =============================================================================
+# URTC-DOCS - count the real tests of the whole family (weekly and by hand)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
+# The READMEs state the number of tests that data/glance.json records. Every week (and by hand) every repository of the family is fetched next to
+# this one and tools/test_count_reader.py measures it with the runner of its suites: pytest and unittest collect the Python tests, vitest runs
+# the web suite, and the host assertions of the firmware repositories are the TEST_ASSERT call sites of tests/test_*.c (data/test_counts_spec.json
+# says which suites a documented number adds up). The report is kept as the artifact `test-counts`, the exact numbers are written into
+# data/glance.json, tools/make_glance.py rewrites the READMEs of this repository from it and ONE grouped pull request carries both; nothing is
+# committed to main directly. The last step fails the run when the Tests badge or row of a README of the family says another number than the one
+# measured (the READMEs of the other repositories are regenerated from the new file afterwards).
+name: URTC count the tests
+
+on:
+  schedule:
+    - cron: "37 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  count:
+    name: Count the tests of every repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write        # pushes the branch of the counts
+      pull-requests: write   # opens the pull request
+      issues: write          # the issue when the pull request cannot be opened
+      actions: write         # starts the checks of the repository on the branch (workflow dispatch)
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: URTC-DOCS
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Fetch the other repositories next to it
+        working-directory: URTC-DOCS
+        run: |
+          python - <<'PY' > ../family.txt
+          import sys
+          sys.path.insert(0, "src")
+          from urtc_docs.readme_family import all_names
+          print("\n".join(sorted(all_names() - {"URTC-DOCS"})))
+          PY
+          cd ..
+          while read -r repository; do
+            git clone --quiet --depth 1 "https://github.com/JuanenRac/${repository}.git" "${repository}" || echo "::warning::could not fetch ${repository}"
+          done < family.txt
+
+      - name: Install the dependencies of the suites (best effort)
+        run: |
+          python -m pip install --quiet pytest || true
+          for directory in URTC*/; do
+            repository="${directory%/}"
+            for requirements in "${repository}"/requirements*.txt "${repository}"/tests/requirements*.txt; do
+              [ -f "$requirements" ] && python -m pip install --quiet -r "$requirements" || true
+            done
+            if [ -f "${repository}/pyproject.toml" ]; then
+              python -m pip install --quiet -e "./${repository}[dev]" 2>/dev/null || python -m pip install --quiet -e "./${repository}" 2>/dev/null || echo "::warning::pip install skipped in ${repository}"
+            fi
+          done
+          (cd URTC-WEB-STUDIO && npm ci --ignore-scripts --no-audit --no-fund) || echo "::warning::npm ci failed in URTC-WEB-STUDIO"
+
+      - name: Measure the tests
+        working-directory: URTC-DOCS
+        run: python tools/test_count_reader.py measure --workspace .. --glance data/glance.json --spec data/test_counts_spec.json --out test-counts.json
+
+      - name: Keep the report as an artifact
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-counts
+          path: URTC-DOCS/test-counts.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Write the measured counts into the glance data and the READMEs of this repository
+        working-directory: URTC-DOCS
+        run: |
+          python tools/test_count_reader.py apply-glance test-counts.json data/glance.json
+          python tools/make_glance.py --apply --repo URTC-DOCS --workspace ..
+
+      - name: Open one grouped pull request when the counts changed
+        working-directory: URTC-DOCS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/glance.json; then echo "No count changed."; exit 0; fi
+          branch="test-counts"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/glance.json README.md README_deu.md README_fra.md README_ita.md README_jpn.md README_por.md README_spa.md README_zho.md
+          git commit -m "Record the test counts measured by the runners"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$branch"
+          if [ -z "$(gh pr list --repo "${{ github.repository }}" --head "$branch" --json number --jq '.[0].number')" ]; then
+            if ! gh pr create --repo "${{ github.repository }}" --head "$branch" --base main --title "Record the test counts measured by the runners" \
+              --body "The weekly count of the tests of the family changed data/glance.json: the numbers come from the runners of each suite. The READMEs of the other repositories are regenerated from this file afterwards."; then
+              # The repository may not allow Actions to open pull requests: the branch is pushed, so say where to open it.
+              title="Measured test counts are ready for a pull request"
+              existing=$(gh issue list --repo "${{ github.repository }}" --state open --search "${title} in:title" --json number --jq '.[0].number')
+              body="The branch ${branch} holds the new data/glance.json: ${{ github.server_url }}/${{ github.repository }}/compare/main...${branch}?expand=1"
+              if [ -n "$existing" ]; then gh issue comment "$existing" --repo "${{ github.repository }}" --body "$body"; else gh issue create --repo "${{ github.repository }}" --title "$title" --body "$body"; fi
+            fi
+          fi
+          # The branch was pushed with the token of the run, which starts no checks by itself: start them on the branch.
+          gh workflow run ci.yml --repo "${{ github.repository }}" --ref "$branch" || echo "::warning::could not start the checks of the repository on ${branch}"
+
+      - name: Fail when a README does not say the measured number
+        working-directory: URTC-DOCS
+        run: python tools/test_count_reader.py check test-counts.json --workspace ..

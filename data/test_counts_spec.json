@@ -1,0 +1,8 @@
+{
+  "URTC": {"kinds": ["python"]},
+  "URTC-COMMON": {"kinds": ["python"]},
+  "URTC-DOCS": {"kinds": ["python"]},
+  "URTC-GATEWAY": {"kinds": ["python"]},
+  "URTC-SMART-RACK": {"kinds": ["chost"]},
+  "URTC-VISION-TOOL": {"kinds": ["python"], "pytest_dir": "src/vision_companion"}
+}

@@ -5,4 +5,4 @@
 # =============================================================================
 """URTC-DOCS: the documentation and cross-repository tooling hub of the URTC ecosystem."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"

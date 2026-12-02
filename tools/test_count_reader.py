@@ -393,8 +393,9 @@ def cmd_apply_glance(args) -> int:
         if tests.get("count") != row["count"]:
             changed.append(f"{name} {tests.get('count')} -> {row['count']}")
             tests["count"] = row["count"]
-        if "method" in tests:
-            tests["method"] = "exact"
+        if tests.get("method") != "exact":
+            changed.append(f"{name} method -> exact")
+            tests["method"] = "exact"   # measured by the runner: the glance data says so
     if changed:
         crlf = "\r" + "\n"
         newline = crlf if crlf in raw else "\n"

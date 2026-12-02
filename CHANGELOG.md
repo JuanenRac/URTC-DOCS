@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 
 - **The capability matrix reads the maturity of the manifests as they are now:** the flasher, the tester, the web studio, the rack and the vision tool say `functional`, and only the updater says `established`; the note still named three tools as `established`.
 
+- **The summary data count the tests of the web studio as the CI does:** 1862 (it said 1860).
+
 ## [0.2.0] - Signature statements from the key files, stricter claim checks and nightly comparison of the compatibility table
 
 - **A repository expected to carry the lock of the shared tools and without it fails the nightly check:** until now it was only counted; `check_repo_tools.py --allow-missing-lock` keeps the old behaviour for a repository that is being added.

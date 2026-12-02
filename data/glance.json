@@ -74,7 +74,7 @@
       "hardware": "simulated",
       "target": "browser",
       "tests": {
-        "count": 1860,
+        "count": 1862,
         "command": "npm test"
       }
     }

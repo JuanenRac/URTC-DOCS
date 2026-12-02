@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 
 - **The capability matrix and the threat model say which key signs the published images:** they still said the official images were signed with the development key.
 
+- **The capability matrix says the published images are signed with the release key:** two lines still named the development key for the images of the newest release, whose manifests say `signing_key_kind: release`, and the asset count in the same row was out of date and is no longer written.
+
 - **The capability matrix reads the maturity of the manifests as they are now:** the flasher, the tester, the web studio, the rack and the vision tool say `functional`, and only the updater says `established`; the note still named three tools as `established`.
 
 - **The summary data count the tests of the web studio as the CI does:** 1862 (it said 1860).

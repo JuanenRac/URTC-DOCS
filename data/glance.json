@@ -38,27 +38,27 @@
     "URTC-GATEWAY": {
       "hardware": "simulated",
       "tests": {
-        "count": 325
+        "count": 330
       }
     },
     "URTC-SMART-RACK": {
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 792
+        "count": 802
       }
     },
     "URTC-TESTER": {
       "hardware": "simulated",
       "tests": {
-        "count": 1184,
+        "count": 1199,
         "command": "python -m pytest -q"
       }
     },
     "URTC-UPDATER": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 774,
+        "count": 779,
         "command": "python -m pytest"
       }
     },

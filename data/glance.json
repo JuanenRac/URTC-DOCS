@@ -4,7 +4,7 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 339,
+        "count": 322,
         "command": "python -m unittest discover -s tests",
         "also_c_suites": 88,
         "method": "exact"
@@ -13,14 +13,14 @@
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3581,
+        "count": 3612,
         "method": "exact"
       }
     },
     "URTC-DEVTOOLS": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 166,
+        "count": 180,
         "command": "python -m unittest discover -s tests",
         "method": "exact"
       }
@@ -49,7 +49,7 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 802,
+        "count": 811,
         "method": "exact"
       }
     },

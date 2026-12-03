@@ -56,7 +56,7 @@
     "URTC-TESTER": {
       "hardware": "simulated",
       "tests": {
-        "count": 1199,
+        "count": 1260,
         "command": "python -m pytest -q"
       }
     },
@@ -71,7 +71,7 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 267,
+        "count": 274,
         "command": "pytest"
       }
     },

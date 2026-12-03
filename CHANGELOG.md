@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The summary data follow the READMEs of the tester and the vision tool again:** the tester states 1260 tests and the vision tool 274 pytest cases in their own READMEs and badges; the summary data still held older figures, so the nightly check found the status tables of both stale.
+
 ## [0.2.1] - Test counts measured by the runners, matching summary data and the signing key statements
 
 - **The number of tests is measured by the runners:** a weekly workflow measures every repository of the family with `tools/test_count_reader.py` (pytest and unittest collection, the web suite, the host assertions of the firmware), keeps the report as an artifact, writes the exact numbers into `data/glance.json` in one pull request and fails when a README says another number; `data/test_counts_spec.json` says which suites a documented number adds up.

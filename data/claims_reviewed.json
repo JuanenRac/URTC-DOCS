@@ -43,7 +43,7 @@
    "fef1ef7878a4": "Every message the peer sends is one JSON object per line: . is the first 16 bytes of HMAC-SHA256, with the key"
   },
   "URTC-SMART-RACK": {
-   "095a2ae87bf0": "The host tests are C programs in (802 checks in 24 files) compiled and run with the computer's own C compiler,",
+   "99ef0dd7ecd8": "The host tests are C programs in (811 checks in 24 files) compiled and run with the computer's own C compiler,",
    "d55d1ce35e89": "Jump to: Overview · Architecture · Security · Interfaces · Quick start · Testing · Structure · Related"
   },
   "URTC-TESTER": {
@@ -92,6 +92,15 @@
     "URTC-SMART-RACK:095a2ae87bf0",
     "URTC-UPDATER:b9d980934843",
     "URTC:c15a483175c5"
+   ]
+  },
+  {
+   "reviewer": "DOCS-6",
+   "commits": {
+    "URTC-SMART-RACK": "5d82993523532bc2ceb81813c63dce9c240bd4e9"
+   },
+   "added": [
+    "URTC-SMART-RACK:99ef0dd7ecd8"
    ]
   }
  ]

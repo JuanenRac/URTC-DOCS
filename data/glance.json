@@ -13,7 +13,7 @@
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3612,
+        "count": 3654,
         "method": "exact"
       }
     },
@@ -41,7 +41,7 @@
     "URTC-GATEWAY": {
       "hardware": "simulated",
       "tests": {
-        "count": 447,
+        "count": 449,
         "method": "exact"
       }
     },

@@ -13,7 +13,7 @@
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3612,
+        "count": 3654,
         "method": "exact"
       }
     },
@@ -41,7 +41,7 @@
     "URTC-GATEWAY": {
       "hardware": "simulated",
       "tests": {
-        "count": 447,
+        "count": 449,
         "method": "exact"
       }
     },
@@ -56,14 +56,14 @@
     "URTC-TESTER": {
       "hardware": "simulated",
       "tests": {
-        "count": 1260,
+        "count": 1242,
         "command": "python -m pytest -q"
       }
     },
     "URTC-UPDATER": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 779,
+        "count": 942,
         "command": "python -m pytest"
       }
     },
@@ -79,7 +79,7 @@
       "hardware": "simulated",
       "target": "browser",
       "tests": {
-        "count": 1862,
+        "count": 1877,
         "command": "npm test"
       }
     }

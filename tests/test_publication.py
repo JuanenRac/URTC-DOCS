@@ -217,3 +217,26 @@ def test_a_squash_merge_committed_by_github_is_accepted_only_with_the_project_au
     git(repo, "add", ".")
     subprocess.run(["git", "-C", str(repo), "-c", "commit.gpgsign=false", "commit", "-q", "-m", "Foreign squash (#2)"], check=True, capture_output=True, env=env)
     assert [item for item in publication.check_repo(repo) if item[0] == "BLOCK" and "author or committer" in item[3]]
+
+
+@pytest.mark.parametrize("who", sorted(publication.AUTOMATION_AUTHORS))
+def test_the_github_automations_and_their_own_trailers_are_accepted(repo, who):
+    name, address = who[:-1].split(" <")
+    (repo / "bot.txt").write_text("bot", encoding="utf-8")
+    git(repo, "add", ".")
+    trailers = f"Co-authored-by: {who}\nSigned-off-by: dependabot[bot] <support@github.com>"
+    git(repo, "commit", "-q", "-m", f"Bump a dependency\n\n{trailers}", env_author=name, email=address)
+    assert publication.check_repo(repo) == []
+
+
+def test_a_look_alike_bot_or_a_foreign_trailer_still_blocks(repo):
+    (repo / "e.txt").write_text("e", encoding="utf-8")
+    git(repo, "add", ".")
+    git(repo, "commit", "-q", "-m", "Bump", env_author="dependabot[bot]", email="x@example.org")
+    (repo / "f.txt").write_text("f", encoding="utf-8")
+    git(repo, "add", ".")
+    own = "Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+    git(repo, "commit", "-q", "-m", f"Add f\n\n{own}\nCo-authored-by: Someone <s@example.org>")
+    whats = [item[3] for item in publication.check_repo(repo) if item[0] == "BLOCK"]
+    assert sum("author or committer" in what for what in whats) == 1
+    assert sum("trailer" in what for what in whats) == 1

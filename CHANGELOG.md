@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The publication check accepts the two GitHub automations:** the dependency updates and the workflow bot, matched by exact name and address together with the trailer lines they add, no longer block it; any other author, co-author or sign-off line still does.
+
+- **The project catalogue follows the current versions of the tools.**
+
 - **The summary data follow the READMEs of the tester and the vision tool again:** the tester states 1260 tests and the vision tool 274 pytest cases in their own READMEs and badges; the summary data still held older figures, so the nightly check found the status tables of both stale.
 
 ## [0.2.1] - Test counts measured by the runners, matching summary data and the signing key statements

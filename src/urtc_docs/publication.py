@@ -13,7 +13,7 @@ cut to its first characters.
 BLOCK  something that must not go public: a private key, a public IP address,
        a personal e-mail address, a tracked secrets or .env file, the name of a
        private planning document or an internal tracking code, a commit with a
-       co-author or AI trailer, a commit author other than the project's.
+       co-author or AI trailer, a commit author other than the project's (or one of the two GitHub automations).
 REVIEW a line that looks like a literal password or token, a mention of an AI
        tool or of an internal review round, or a calendar date in a document: a person
        has to look (test fixtures and documentation examples are common).
@@ -39,6 +39,17 @@ ALLOWED_AUTHORS = {
 # The committer a squash merge made on GitHub gets; the author of such a commit must still be the project's own.
 GITHUB_COMMITTER = "GitHub <noreply@github.com>"
 ALLOWED_COMMITTERS = ALLOWED_AUTHORS | {GITHUB_COMMITTER}
+# The two automations of GitHub that write in the family: the dependency updates and the workflows that open a pull
+# request with the token of Actions. Name and address are matched whole; no other bot is accepted.
+AUTOMATION_AUTHORS = {
+    "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+    "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+}
+# Trailer lines that GitHub or those automations add by themselves; any other co-author or sign-off line blocks.
+ALLOWED_TRAILERS = (
+    {f"co-authored-by: {who}".lower() for who in ALLOWED_AUTHORS | AUTOMATION_AUTHORS}
+    | {"signed-off-by: dependabot[bot] <support@github.com>"}
+)
 PUBLIC_EMAILS = {"electrohobby3d@gmail.com"}   # the project's own public address
 
 # Written in pieces so that this very file is never flagged by the check it implements.
@@ -147,10 +158,10 @@ def check_commits(repo: Path, ref: str | None, findings: list[Finding]) -> None:
         if len(parts) < 4:
             continue
         sha, author, committer, message = parts[0][:10], parts[1], parts[2], parts[3]
-        if author not in ALLOWED_AUTHORS or committer not in ALLOWED_COMMITTERS:
+        if author not in ALLOWED_AUTHORS | AUTOMATION_AUTHORS or committer not in ALLOWED_COMMITTERS | AUTOMATION_AUTHORS:
             findings.append(("BLOCK", repo.name, f"commit {sha}", f"author or committer is not the project's ({author.split('<')[0].strip()})"))
-        lowered = message.lower()
-        if re.search(r"(?im)^(co-authored-by|generated with|signed-off-by)\b", message) or AI_ASSISTANT in lowered:
+        lowered = "\n".join(line for line in message.lower().splitlines() if line.strip() not in ALLOWED_TRAILERS)
+        if re.search(r"(?im)^(co-authored-by|generated with|signed-off-by)\b", lowered) or AI_ASSISTANT in lowered:
             findings.append(("BLOCK", repo.name, f"commit {sha}", "the message has a co-author, AI or sign-off trailer"))
         elif any(ai in lowered for ai in AI_NAMES):
             # the name of an AI provider is often legitimate in a technical message (an environment variable, a client class)

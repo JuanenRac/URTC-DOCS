@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.2] - Current test counts and catalogue, and a publication check that accepts the GitHub automations
+
 - **The recorded test counts are current** for the firmware, the shared code, the flasher, the gateway, the tester, the updater, the vision tool and the web studio.
 
 - **The publication check accepts the two GitHub automations:** the dependency updates and the workflow bot, matched by exact name and address together with the trailer lines they add, no longer block it; any other author, co-author or sign-off line still does.

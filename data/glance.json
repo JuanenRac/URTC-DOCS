@@ -4,16 +4,16 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 330,
+        "count": 334,
         "command": "python -m unittest discover -s tests",
-        "also_c_suites": 88,
+        "also_c_suites": 89,
         "method": "exact"
       }
     },
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3679,
+        "count": 3701,
         "method": "exact"
       }
     },
@@ -34,7 +34,7 @@
     "URTC-FLASHER": {
       "hardware": "simulated",
       "tests": {
-        "count": 1034,
+        "count": 1041,
         "command": "python -m pytest tests -q"
       }
     },
@@ -63,7 +63,7 @@
     "URTC-UPDATER": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 944,
+        "count": 950,
         "command": "python -m pytest"
       }
     },
@@ -71,7 +71,7 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 286,
+        "count": 294,
         "command": "pytest"
       }
     },
@@ -79,7 +79,7 @@
       "hardware": "simulated",
       "target": "browser",
       "tests": {
-        "count": 1879,
+        "count": 1892,
         "command": "npm test"
       }
     }

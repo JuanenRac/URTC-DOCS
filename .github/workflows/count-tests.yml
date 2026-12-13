@@ -13,8 +13,6 @@
 name: URTC count the tests
 
 on:
-  schedule:
-    - cron: "37 4 * * 1"
   workflow_dispatch:
 
 permissions:

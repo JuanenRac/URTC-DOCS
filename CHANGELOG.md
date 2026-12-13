@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.2.2] - Current test counts and catalogue, and a publication check that accepts the GitHub automations
 
 - **The recorded test counts are current** for the firmware, the shared code, the flasher, the gateway, the tester, the updater, the vision tool and the web studio.

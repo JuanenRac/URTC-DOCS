@@ -13,8 +13,6 @@
 name: URTC manifest facts
 
 on:
-  schedule:
-    - cron: "31 4 * * *"
   workflow_dispatch:
     inputs:
       max_calls:

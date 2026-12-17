@@ -27,7 +27,6 @@ SHARED_FILES: tuple[str, ...] = (
     "tools/_doc_policy.py",
     "tools/_readme_parity.py",
     "bump_manifest_version.py",
-    ".github/workflows/dashboard-dispatch.yml",
     ".github/actions/urtc-baseline/action.yml",
     "tools/_tracked_names.py",
     "tools/build_test.py",

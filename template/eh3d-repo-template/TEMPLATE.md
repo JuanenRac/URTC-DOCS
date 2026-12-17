@@ -11,7 +11,6 @@ written `<REPO>` here and replaced by the real name when a file is put into a re
 | `tools/pretty_run.py` | the live panel of the build and test scripts (a line per step, the number of tests, a summary) |
 | `tools/_readme_svg.py`, `tools/make_architecture.py`, `tools/make_structure.py` | the pictures of the README: the Architecture diagram (from `docs/architecture.json`) and the Repository Structure tree and picture (from `docs/structure.json`); see their documentation in the shared tools repository of the family |
 | `bump_manifest_version.py` | the manifest version bumper |
-| `.github/workflows/dashboard-dispatch.yml` | the notice to the central dashboard, sent after a green CI on `main` |
 
 ```
 python tools/sync_repo_tools.py            # list the copies that differ from the template

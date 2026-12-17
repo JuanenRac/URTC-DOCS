@@ -19,7 +19,6 @@ Every repository of the family carries a copy of the same small set of tools. Th
 | Documentation checks | `tools/_doc_policy.py`, `tools/_readme_parity.py`, `tools/_tracked_names.py`, `tools/universal_readme_check.py` | The rules every README, changelog and tracked file name must follow, and the layout of the README. |
 | Pictures | `tools/_readme_svg.py`, `tools/make_architecture.py`, `tools/make_structure.py` | The architecture and repository-structure drawings, generated from `docs/architecture.json` and `docs/structure.json`. |
 | Scripts | `tools/build_test.py`, `tools/pretty_run.py`, `bump_manifest_version.py` | The non-versioning build check, the live panel of the build and test scripts, and the version bump of the manifest. |
-| Workflow | `.github/workflows/dashboard-dispatch.yml` | The notice that tells the dashboard a repository changed. |
 
 `tools/sync_repo_tools.py` copies them from the template (`template/eh3d-repo-template`) into the repositories and `tools/check_repo_tools.py` fails when a copy differs from the template, so a copy cannot drift without being noticed. The copies are identical on purpose: each repository is built and checked on its own, in CI, with nothing but its own checkout.
 

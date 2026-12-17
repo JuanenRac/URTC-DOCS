@@ -79,8 +79,8 @@ def test_the_command_skips_or_fails_when_there_is_nothing_to_compare(tmp_path, c
 
 
 
-def test_the_dashboard_notifier_is_one_of_the_shared_copies():
-    assert ".github/workflows/dashboard-dispatch.yml" in drift.SHARED_FILES
+def test_the_dashboard_notifier_is_not_a_shared_copy_any_more():
+    assert ".github/workflows/dashboard-dispatch.yml" not in drift.SHARED_FILES
 
 
 def _workspace(tmp_path: Path, copies: dict[str, str], relative: str = "tools/_x.py") -> Path:

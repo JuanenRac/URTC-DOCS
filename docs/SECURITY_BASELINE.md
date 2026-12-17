@@ -47,7 +47,7 @@ The sources are named in each line: `URTC` (`docs/CAN_THREAT_MODEL.TXT`, `docs/F
 
 * **No secrets in git by policy.** `.gitignore` must exclude `.env` files and keep `.env.example` (checked by `ci_validate.py`); the FLASHER's local key file `urtc_config.json` is git-ignored.
 * **Public/private boundary check** (`_doc_policy.py`) in every repository's CI: no private document names, no internal tracking codes.
-* **Least privilege workflows.** The CI workflows that were read (URTC-UPDATER, URTC-DOCS) declare `contents: read`; the dashboard notifier declares no permissions and does nothing without its optional secret.
+* **Least privilege workflows.** The CI workflows that were read (URTC-UPDATER, URTC-DOCS) declare `contents: read`.
 * **Pinned dependencies where it matters.** The profile workflow installs the updaters from a fixed revision, not from `main`.
 * **Publication check** (`tools/publication_check.py` in this repository) for private keys, public IP addresses, personal e-mail addresses, tracked secret files, private document names and commits by someone other than the project's author (the dependency updates and the workflow bot of GitHub are accepted by their exact name and address), across all repositories next to it.
 

@@ -6,6 +6,7 @@ written `<REPO>` here and replaced by the real name when a file is put into a re
 | File | What it is |
 |---|---|
 | `tools/_doc_policy.py` | the documentation policy check |
+| `tools/_profile_paths.py` | the check that no versioned text file names the home folder of a person |
 | `tools/_readme_parity.py` | the check that the eight READMEs have the same sections and links |
 | `tools/_tracked_names.py` | the check for versioned files named like a Windows path |
 | `tools/pretty_run.py` | the live panel of the build and test scripts (a line per step, the number of tests, a summary) |

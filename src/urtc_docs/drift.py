@@ -25,6 +25,7 @@ from . import devtools_lock, family
 # synchronisation of the profile repository and are not compared here.
 SHARED_FILES: tuple[str, ...] = (
     "tools/_doc_policy.py",
+    "tools/_profile_paths.py",
     "tools/_readme_parity.py",
     "bump_manifest_version.py",
     ".github/actions/urtc-baseline/action.yml",

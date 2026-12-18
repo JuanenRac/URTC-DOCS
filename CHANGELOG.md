@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A versioned file can no longer name the home folder of a person:** `tools/ci_validate.py` runs the new `tools/_profile_paths.py` (the same check as URTC, URTC-COMMON and the other repositories of the family), which fails when a versioned text file holds a path such as `C:/Users/<name>/...` (with backslashes, or seen from WSL); placeholders such as `x` or `<workspace-root>` are fine. Tests in `tests/test_profile_paths.py`.
+
 - **The dashboard notifier is no longer one of the shared copies:** the shared set of URTC-DEVTOOLS (0.1.1) does not carry `dashboard-dispatch.yml` any more, so the shared-file check, the sync tool, its template, the lock of this repository (now set 0.1.1), the documents that described it and the README text in eight languages stop naming it. A test says it is not in the list.
 
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.

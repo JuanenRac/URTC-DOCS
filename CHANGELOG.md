@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **The README states the real number of tests:** the sentence of the Testing section in eight languages carried its own copy of the number (297) next to the one in the At a glance table, and both had fallen behind the suite. The sentence now takes the number from `data/glance.json` (one place), the recorded count is the collected one, and the CI runs `tools/check_test_counts.py --repo URTC-DOCS` so a count that drifts fails the check instead of waiting for the weekly measurement. Tests in `tests/test_process_output_encoding.py`.
+- **The README states the real number of tests:** the sentence of the Testing section in eight languages carried its own copy of the number (297) next to the one in the At a glance table, and both had fallen behind the suite. The sentence now takes the number from `data/glance.json` (one place), the recorded count is the collected one, and the CI runs `tools/check_test_counts.py --repo URTC-DOCS` so a count that drifts fails the check instead of waiting for the weekly measurement. A README without a recorded count is refused instead of written with a wrong number. Tests in `tests/test_process_output_encoding.py` and `tests/test_brand_and_readmes.py`.
 
 - **The recorded counts and the catalogue follow the repositories again:** `data/glance.json` now holds the collected counts of the common code, the developer tools, the flasher, the gateway, the tester and the updater, and the firmware (the Python suite, as before); `docs/PROJECT_CATALOG.md` lists the current versions of the developer tools, this repository, the updater and the other repositories.
 

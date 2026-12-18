@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Every source file names its author and contact address:** the header of the source files, scripts and workflows carries `Copyright (C) 2026 JuanenRac (Electro Hobby 3D)` with the address (only that line changes; code of other makers, generated files and the copies of the shared code are left as they are), and `tools/ci_validate.py` runs the new `tools/_file_headers.py`, which fails when a file lacks it (`--fix` writes it). Tests in `tests/test_file_headers.py`.
+
 ## [0.2.3] - Test counts guarded by the CI, current catalogue and a check for paths into user folders
 
 - **The README states the real number of tests:** the sentence of the Testing section in eight languages carried its own copy of the number (297) next to the one in the At a glance table, and both had fallen behind the suite. The sentence now takes the number from `data/glance.json` (one place), the recorded count is the collected one, and the CI runs `tools/check_test_counts.py --repo URTC-DOCS` so a count that drifts fails the check instead of waiting for the weekly measurement. A README without a recorded count is refused instead of written with a wrong number. Tests in `tests/test_process_output_encoding.py` and `tests/test_brand_and_readmes.py`.

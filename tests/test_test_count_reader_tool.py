@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """The reader of the test counts: it writes the exact numbers into glance.json and refuses a README that states another number."""
 import importlib.util
 import json

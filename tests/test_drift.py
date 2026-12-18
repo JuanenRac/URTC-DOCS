@@ -123,6 +123,12 @@ def test_the_real_template_covers_every_shared_file():
     assert (drift.TEMPLATE_DIR / "TEMPLATE.md").is_file()
 
 
+def test_the_profile_path_check_is_a_shared_file_with_its_template_copy():
+    assert "tools/_profile_paths.py" in drift.SHARED_FILES
+    text = drift.template_text("tools/_profile_paths.py")
+    assert text is not None and "<REPO> - tools/_profile_paths.py" in text
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The lock: the version of the set of shared tools and the hash of each file a repository carries.
 # ---------------------------------------------------------------------------------------------------------------

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from urtc_docs import cli, count_tests, doctor, readme_universal_text
+from urtc_docs import cli, count_tests, doctor, glance, readme_universal_text, readmes
 
 
 @pytest.fixture
@@ -59,7 +59,18 @@ def test_the_report_is_printed_on_an_output_that_cannot_hold_every_character(mon
 
 
 def test_the_readme_states_the_count_of_the_table():
-    data = json.loads((Path(__file__).resolve().parents[1] / "data" / "glance.json").read_text(encoding="utf-8"))
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "data" / "glance.json").read_text(encoding="utf-8"))
     expected = str(data["repos"]["URTC-DOCS"]["tests"]["count"])
     for language, text in readme_universal_text.TESTING.items():
-        assert expected in re.findall(r"\d+", text), f"the {language} text does not state {expected}"
+        assert "{count}" in text, f"the {language} text must take the number from the data, not carry its own"
+    for filename, content in readmes.outputs(root).items():
+        assert re.findall(r"\d+", content).count(expected) >= 2, f"{filename} does not state {expected} in the table and in the testing text"
+
+
+def test_the_testing_text_follows_the_recorded_count():
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / "urtc.project.json").read_text(encoding="utf-8"))
+    entry = {"tests": {"count": 4242}}
+    for code in readme_universal_text.TESTING:
+        assert "4242" in readmes.render(code, manifest, {**glance.load_data(root / "data" / "glance.json")[manifest["name"]], **entry})

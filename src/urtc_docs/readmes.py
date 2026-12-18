@@ -206,7 +206,7 @@ def render(code: str, manifest: dict, entry: dict) -> str:
     add("```")
     add("")
     section("testing")
-    add(TESTING[code])
+    add(TESTING[code].replace("{count}", str(entry["tests"]["count"])))
     add("")
     section("build")
     add(str(text["dev_note"]))

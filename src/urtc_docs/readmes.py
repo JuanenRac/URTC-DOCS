@@ -206,7 +206,10 @@ def render(code: str, manifest: dict, entry: dict) -> str:
     add("```")
     add("")
     section("testing")
-    add(TESTING[code])
+    count = (entry.get("tests") or {}).get("count")
+    if not isinstance(count, int):
+        raise ValueError("data/glance.json has no test count for this repository: the Testing text takes its number from there")
+    add(TESTING[code].replace("{count}", str(count)))
     add("")
     section("build")
     add(str(text["dev_note"]))

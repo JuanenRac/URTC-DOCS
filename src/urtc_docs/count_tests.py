@@ -68,6 +68,8 @@ class Result:
 
 def parse_pytest(output: str) -> int | None:
     """The number in pytest's 'N tests collected' line, or None when there is none or collection had errors."""
+    # the node ids of the collected tests (path::name[parameters]) may themselves say "2 errors in": only the other lines are the summary
+    output = "\n".join(line for line in output.splitlines() if "::" not in line)
     if re.search(r"\d+ errors? in ", output):
         return None
     match = PYTEST_TOTAL.search(output)

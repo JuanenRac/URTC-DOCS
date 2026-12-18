@@ -11,6 +11,7 @@ import re
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
+import pytest
 
 from urtc_docs import brand, readme_family, readme_text, readmes
 from urtc_docs.descriptions import DESCRIPTIONS
@@ -147,7 +148,7 @@ def test_the_language_bar_marks_the_current_language_and_links_the_others():
 
 def test_the_maturity_is_translated_from_the_manifest():
     manifest = {"name": "X", "version": "1.2.3", "maturity": "functional", "technologies": ["Python"], "role": "tool", "deployment_target": "user-pc"}
-    entry = {"hardware": "not_applicable"}
+    entry = {"hardware": "not_applicable", "tests": {"count": 7}}
     assert "| Funcional |" in readmes.render("es", manifest, entry)
     assert "Maturity-functional" in readmes.render("en", manifest, entry)
 
@@ -163,3 +164,9 @@ def test_no_readme_carries_a_private_name_a_date_or_an_unfinished_marker():
 def test_the_honesty_paragraph_says_that_no_board_exists_in_every_language():
     for code, block in readme_text.TEXT.items():
         assert block["honesty"] and block["honesty_label"], code
+
+
+def test_a_readme_without_a_recorded_test_count_is_refused():
+    manifest = {"name": "X", "version": "1.2.3", "maturity": "functional", "technologies": ["Python"], "role": "tool", "deployment_target": "user-pc"}
+    with pytest.raises(ValueError, match="no test count"):
+        readmes.render("en", manifest, {"hardware": "not_applicable"})

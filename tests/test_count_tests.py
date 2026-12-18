@@ -27,6 +27,12 @@ def test_pytest_output_is_parsed_and_collection_errors_mean_unknown():
     assert count_tests.parse_pytest("nothing useful") is None
 
 
+def test_a_test_name_that_mentions_errors_is_not_a_collection_error():
+    listing = "tests/a.py::test_summary[2 errors in 0.2s-None]\ntests/a.py::test_other\n\n2 tests collected in 0.5s\n"
+    assert count_tests.parse_pytest(listing) == 2
+    assert count_tests.parse_pytest(listing.replace("2 tests collected in", "2 tests collected, 1 error in")) is None
+
+
 def test_unittest_output_is_parsed_and_failed_loads_mean_unknown():
     assert count_tests.parse_unittest("COUNT=28 FAILED=0") == 28
     assert count_tests.parse_unittest("COUNT=28 FAILED=2") is None

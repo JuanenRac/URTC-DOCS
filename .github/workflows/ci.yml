@@ -35,6 +35,8 @@ jobs:
           python -m pytest tests/ -q --cov=src --cov-fail-under=84
       - name: Type check
         run: python -m mypy
+      - name: Check the recorded test count of this repository is the real one
+        run: python tools/check_test_counts.py --repo URTC-DOCS
       - name: Check the generated files are current
         run: |
           python tools/make_readmes.py --check

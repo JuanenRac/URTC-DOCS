@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **The shared tool list includes the header check:** `tools/_file_headers.py` is in `SHARED_FILES` (`src/urtc_docs/drift.py`) and in `TEMPLATE.md`, so it is compared across the repositories and kept in their locks; without it a synchronisation removed it from them. A copy that is exactly the canonical text with the name of its repository counts as equal even when that text names another repository, and a test fails when a file of the template is missing from the list.
+- **The shared tool list includes the header check:** `tools/_file_headers.py` is in `SHARED_FILES` (`src/urtc_docs/drift.py`) and in `TEMPLATE.md`, so it is compared across the repositories and kept in their locks; without it a synchronisation removed it from them. `docs/PROJECT_CATALOG.md` lists the current version of the updater. A copy that is exactly the canonical text with the name of its repository counts as equal even when that text names another repository, and a test fails when a file of the template is missing from the list.
 
 - **The recorded test counts of the firmware and of the developer tools follow their suites:** `data/glance.json` says 350 for URTC and 188 for URTC-DEVTOOLS, the numbers their READMEs already state and their suites collect, so the generated sections of both agree with the data again. `docs/PROJECT_CATALOG.md` lists the current versions of the repositories.
 

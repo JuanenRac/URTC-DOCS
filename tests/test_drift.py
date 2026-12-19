@@ -96,6 +96,11 @@ def test_the_template_is_the_reference_when_it_is_given():
     found = drift.compare(copies, "# GPL\nprint(2)\n")
     assert [item.repository for item in found] == ["URTC-A", "URTC-B", "URTC-C"]
     assert "differs from the template" in found[0].detail
+    # words of the canonical text may name another repository: the copy that is exactly that text with its own name in the header is equal
+    named = "# <REPO> - x\nthe copies of URTC-COMMON\n"
+    assert drift.compare({name: named.replace("<REPO>", name) for name in ("URTC", "URTC-A")}, named) == []
+    edited = drift.compare({"URTC-A": "# URTC-A - x\nthe copies of URTC-COMMON, edited\n"}, named)
+    assert [item.repository for item in edited] == ["URTC-A"]
 
 
 def test_the_template_text_gets_the_name_of_each_repository_and_the_line_endings_of_the_copy():
@@ -120,6 +125,9 @@ def test_a_sync_plan_lists_only_the_copies_that_differ_and_keeps_their_line_endi
 def test_the_real_template_covers_every_shared_file():
     for relative in set(drift.SHARED_FILES) - drift.NOT_IN_TEMPLATE:
         assert drift.template_text(relative) is not None, relative
+    # and the other way round: a file of the template that is not listed is compared nowhere and a synchronisation drops it from the locks
+    kept = {path.relative_to(drift.TEMPLATE_DIR).as_posix() for path in drift.TEMPLATE_DIR.rglob("*") if path.is_file() and "__pycache__" not in path.parts}
+    assert kept - {"TEMPLATE.md"} <= set(drift.SHARED_FILES)
     assert (drift.TEMPLATE_DIR / "TEMPLATE.md").is_file()
 
 

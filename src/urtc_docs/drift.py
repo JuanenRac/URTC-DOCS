@@ -25,6 +25,7 @@ from . import devtools_lock, family
 # synchronisation of the profile repository and are not compared here.
 SHARED_FILES: tuple[str, ...] = (
     "tools/_doc_policy.py",
+    "tools/_file_headers.py",
     "tools/_profile_paths.py",
     "tools/_readme_parity.py",
     "bump_manifest_version.py",
@@ -79,12 +80,20 @@ def _first_difference(reference: str, other: str) -> str:
     return "different"
 
 
+def matches_template(repository: str, text: str, canonical: str, relative: str | None = None) -> bool:
+    """True when a copy is the canonical text with the name of its repository where it says <REPO>, or differs from it only in the names that
+    ``normalize`` makes generic. The first test is the one for a canonical file that also names another repository in its words
+    (``tools/_file_headers.py`` names URTC-COMMON): making every name of the copy generic would take that one too."""
+    return text.replace("\r\n", "\n") == canonical.replace(_PLACEHOLDER, repository) or normalize(text, relative) == canonical
+
+
 def compare(copies: dict[str, str], reference_text: str | None = None, relative: str | None = None) -> list[Drift]:
     """``copies`` maps a repository name to the text of one shared file. Returns the repositories that differ from
     the text most of them share (a tie is settled in favour of the text that sorts first by repository name)."""
     normalized = {name: normalize(text, relative) for name, text in copies.items()}
     if reference_text is not None:
-        return [Drift("", name, f"differs from the template: {_first_difference(reference_text, text)}") for name, text in sorted(normalized.items()) if text != reference_text]
+        return [Drift("", name, f"differs from the template: {_first_difference(reference_text, normalized[name])}")
+                for name, text in sorted(copies.items()) if not matches_template(name, text, reference_text, relative)]
     if len(normalized) < 2:
         return []
     counts = Counter(normalized.values())
@@ -173,7 +182,7 @@ def plan_sync(workspace: Path, files: tuple[str, ...] = SHARED_FILES, template_d
                 continue
             raw = path.read_bytes().decode("utf-8", errors="replace")
             newline = "\r\n" if "\r\n" in raw else "\n"
-            if normalize(raw, relative) != canonical:
+            if not matches_template(repo.name, raw, canonical, relative):
                 items.append(SyncItem(repo.name, relative, path, render_for(repo.name, canonical, newline, None if relative in VERBATIM_FILES else raw), newline))
     return items
 

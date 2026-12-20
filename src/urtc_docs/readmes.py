@@ -122,6 +122,12 @@ def render(code: str, manifest: dict, entry: dict) -> str:
     lines: list[str] = []
     add = lines.append
 
+    add("<!-- " + "=" * 77)
+    add(NAME)
+    add("Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>")
+    add("GPL-3.0-or-later - see LICENSE")
+    add("=" * 77 + " -->")
+    add("")
     add('<p align="center">')
     add(f'  <img src="images/URTC_DOCS_BANNER.svg" alt="{NAME} banner" width="100%">')
     add("</p>")

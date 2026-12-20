@@ -4,8 +4,6 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-### Changed
-
 - The README now starts with the name and e-mail of the author.
 
 - **The project catalogue states the current versions:** URTC 0.5.7, URTC-COMMON 0.3.8, URTC-SMART-RACK 0.3.2 and URTC-VISION-TOOL 0.2.6.

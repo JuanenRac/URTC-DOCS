@@ -178,6 +178,18 @@ def test_the_version_numbers_are_compared_as_numbers(tmp_path):
     assert doctor.newest_release_version(lambda url: releases("v0.3.9", "v0.3.10", "v0.3.2")) == "0.3.10"
 
 
+def test_a_tag_that_is_not_plain_ascii_digits_is_not_a_release_version():
+    # \d would take Arabic-Indic digits and `$` a trailing line feed: neither is a version number
+    assert doctor.newest_release_version(lambda url: releases("v0.3.2", "v\u0669.\u0669", "v9.9\n")) == "0.3.2"
+    assert doctor.newest_release_version(lambda url: releases("v\u0669.\u0669", "v9.9\n")) is None
+
+
+def test_a_bundled_image_name_is_read_whole(tmp_path):
+    assert doctor.FIRMWARE_NAME.fullmatch("URTC_MAIN_FIRMWARE_v0.3.3.bin")
+    assert not doctor.FIRMWARE_NAME.fullmatch("URTC_MAIN_FIRMWARE_v0.3.3.bin\n")
+    assert not doctor.FIRMWARE_NAME.fullmatch("URTC_MAIN_FIRMWARE_v\u0660.\u0663.\u0663.bin")
+
+
 def test_no_network_is_a_skip_not_a_failure(tmp_path):
     bundle(tmp_path, {"URTC_MAIN_FIRMWARE_v0.3.3.bin": b"a"}, {})
 

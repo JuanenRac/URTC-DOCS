@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.4` |
 | Reifegrad | Funktionsfähig |
-| Tests | 316 |
+| Tests | 319 |
 | Technik | Markdown / Mermaid / Python / SVG |
 | Ziel | Der PC der Person, die es benutzt |
 | Auf echter Hardware | Nicht zutreffend: nichts hiervon läuft auf Hardware |
@@ -103,7 +103,7 @@ python -m pytest tests -q                            # die Unit-Tests der Werkze
 
 ## 🧪 Tests
 
-Die Suite hat 316 Tests (`python -m pytest tests -q`). Sie führen die Generatoren für Katalog, Marke, Auf-einen-Blick-Tabellen, Statustabellen und READMEs auf Testdaten aus, die Prüfungen von Aussagen, geteilten Dateien, Veröffentlichung und den Doctor, die Konformitätsvektoren der CAN-Notizen und stellen sicher, dass die READMEs dieses Repositorys genau das sind, was der Generator schreibt.
+Die Suite hat 319 Tests (`python -m pytest tests -q`). Sie führen die Generatoren für Katalog, Marke, Auf-einen-Blick-Tabellen, Statustabellen und READMEs auf Testdaten aus, die Prüfungen von Aussagen, geteilten Dateien, Veröffentlichung und den Doctor, die Konformitätsvektoren der CAN-Notizen und stellen sicher, dass die READMEs dieses Repositorys genau das sind, was der Generator schreibt.
 
 ## 🏗️ Build und Veröffentlichung
 

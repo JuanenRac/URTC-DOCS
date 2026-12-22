@@ -28,7 +28,7 @@
     "URTC-DOCS": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 309
+        "count": 316
       }
     },
     "URTC-FLASHER": {

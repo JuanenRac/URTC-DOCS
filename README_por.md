@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.2.4` |
 | Maturidade | Funcional |
-| Testes | 309 |
+| Testes | 316 |
 | Tecnologia | Markdown / Mermaid / Python / SVG |
 | Destino | O PC de quem o usa |
 | Em hardware real | Não aplicável: nada aqui corre em hardware |
@@ -103,7 +103,7 @@ python -m pytest tests -q                            # os testes unitários das 
 
 ## 🧪 Testes
 
-O conjunto tem 309 testes (`python -m pytest tests -q`). Executam, sobre dados de teste, os geradores do catálogo, da marca, das tabelas Num relance, das tabelas de estado e dos README, as verificações de afirmações, ficheiros partilhados, publicação e o doctor, os vetores de conformidade das notas CAN, e verificam que os README deste repositório são exatamente o que o gerador escreve.
+O conjunto tem 316 testes (`python -m pytest tests -q`). Executam, sobre dados de teste, os geradores do catálogo, da marca, das tabelas Num relance, das tabelas de estado e dos README, as verificações de afirmações, ficheiros partilhados, publicação e o doctor, os vetores de conformidade das notas CAN, e verificam que os README deste repositório são exatamente o que o gerador escreve.
 
 ## 🏗️ Compilação e publicação
 

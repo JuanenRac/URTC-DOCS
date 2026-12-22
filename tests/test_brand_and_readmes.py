@@ -170,3 +170,9 @@ def test_a_readme_without_a_recorded_test_count_is_refused():
     manifest = {"name": "X", "version": "1.2.3", "maturity": "functional", "technologies": ["Python"], "role": "tool", "deployment_target": "user-pc"}
     with pytest.raises(ValueError, match="no test count"):
         readmes.render("en", manifest, {"hardware": "not_applicable"})
+
+
+def test_a_boolean_is_not_a_recorded_test_count():
+    manifest = {"name": "X", "version": "1.2.3", "maturity": "functional", "technologies": ["Python"], "role": "tool", "deployment_target": "user-pc"}
+    with pytest.raises(ValueError, match="no test count"):
+        readmes.render("en", manifest, {"hardware": "not_applicable", "tests": {"count": True}})

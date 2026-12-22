@@ -31,7 +31,8 @@ PASS, FAIL, WARN, SKIP = "PASS", "FAIL", "WARN", "SKIP"
 FIRMWARE_RELEASES_URL = "https://api.github.com/repos/JuanenRac/URTC/releases?per_page=10"
 #: from this version on the version has a fourth component
 FOUR_PART_FROM = (0, 8, 0)
-FIRMWARE_NAME = re.compile(r"^URTC_MAIN_FIRMWARE_v(\d+(?:\.\d+)+)\.bin$")
+FIRMWARE_NAME = re.compile(r"URTC_MAIN_FIRMWARE_v([0-9]+(?:\.[0-9]+)+)\.bin")
+RELEASE_TAG = re.compile(r"v?[0-9]+(?:\.[0-9]+)+")
 
 Runner = Callable[..., subprocess.CompletedProcess]
 
@@ -52,7 +53,7 @@ def _digest(path: Path) -> str:
 
 
 def _version_key(text: str) -> tuple[int, ...]:
-    return tuple(int(part) for part in re.findall(r"\d+", text))
+    return tuple(int(part) for part in re.findall(r"[0-9]+", text))
 
 
 def native_version(repo: Path, manifest: dict) -> str | None:
@@ -244,14 +245,14 @@ def newest_release_version(fetch: Callable[[str], bytes] | None = None) -> str |
             return response.read()
 
     releases = json.loads((fetch or fetch_default)(FIRMWARE_RELEASES_URL))
-    versions = [str(item["tag_name"]).lstrip("v") for item in releases if isinstance(item, dict) and not item.get("draft") and re.match(r"^v?\d+(\.\d+)+$", str(item.get("tag_name", "")))]
+    versions = [str(item["tag_name"]).lstrip("v") for item in releases if isinstance(item, dict) and not item.get("draft") and RELEASE_TAG.fullmatch(str(item.get("tag_name", "")))]
     return max(versions, key=_version_key) if versions else None
 
 
 def check_release(workspace: Path, *, fetch: Callable[[str], bytes] | None = None) -> list[Line]:
     """The bundled firmware against the newest release (needs the network; only run with --online)."""
     bundled = _bundled_images(workspace / "URTC-FLASHER" / "firmware")
-    versions = [m.group(1) for name in bundled if (m := FIRMWARE_NAME.match(name))]
+    versions = [m.group(1) for name in bundled if (m := FIRMWARE_NAME.fullmatch(name))]
     if not versions:
         return [Line("release", "newest firmware release", SKIP, "URTC-FLASHER has no bundled application image here")]
     have = max(versions, key=_version_key)

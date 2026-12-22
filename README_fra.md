@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.4` |
 | Maturité | Fonctionnel |
-| Tests | 316 |
+| Tests | 319 |
 | Technologie | Markdown / Mermaid / Python / SVG |
 | Cible | Le PC de la personne qui l'utilise |
 | Sur matériel réel | Sans objet : rien ici ne s'exécute sur du matériel |
@@ -103,7 +103,7 @@ python -m pytest tests -q                            # les tests unitaires des o
 
 ## 🧪 Tests
 
-La suite compte 316 tests (`python -m pytest tests -q`). Ils exécutent sur des jeux d'essai les générateurs du catalogue, de la marque, des tableaux En un coup d'œil, des tableaux d'état et des README, les contrôles des affirmations, des fichiers partagés, de la publication et le doctor, les vecteurs de conformité des notes CAN, et vérifient que les README de ce dépôt sont exactement ce qu'écrit le générateur.
+La suite compte 319 tests (`python -m pytest tests -q`). Ils exécutent sur des jeux d'essai les générateurs du catalogue, de la marque, des tableaux En un coup d'œil, des tableaux d'état et des README, les contrôles des affirmations, des fichiers partagés, de la publication et le doctor, les vecteurs de conformité des notes CAN, et vérifient que les README de ce dépôt sont exactement ce qu'écrit le générateur.
 
 ## 🏗️ Compilation et publication
 

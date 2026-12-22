@@ -4,7 +4,7 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 350,
+        "count": 403,
         "command": "python -m unittest discover -s tests",
         "also_c_suites": 89,
         "method": "exact"
@@ -13,7 +13,7 @@
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3702,
+        "count": 3718,
         "method": "exact"
       }
     },
@@ -41,7 +41,7 @@
     "URTC-GATEWAY": {
       "hardware": "simulated",
       "tests": {
-        "count": 475,
+        "count": 495,
         "method": "exact"
       }
     },

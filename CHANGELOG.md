@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The test launchers carry the licence line:** `test.sh` and `test.bat` are taken again from the shared tools, with the same header as in the other family; `tools/devtools.lock.json` holds the new hashes.
+
 - **The glance data states the current test counts of URTC-COMMON and URTC-DEVTOOLS:** 3780 and 191.
 
 - **Tests for the edges of the command line:** `tests/test_cli_edges.py` covers the writing and checking of the brand files and of the READMEs (including Windows line endings and which file is reported as out of date), the forty-finding limit of the publication check and its pass case, the refusal to rewrite the signing table when URTC is not next to the hub, the single-repository filter of the claims check and the refusal of an unknown command. The recorded count and the eight READMEs state 316 tests.

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The glance data states the counts of the suites of the family:** the exact counts of the host suites and the numbers that the suites of the flasher, the tester, the updater, the vision tool and the web studio collect, so that the READMEs of those repositories and the weekly count agree.
+
+- **The project catalogue states the current versions:** URTC-DEVTOOLS 0.1.2, URTC-DOCS 0.2.4, URTC-GATEWAY 0.1.6, URTC-FLASHER 0.6.7 and URTC-TESTER 0.6.6.
+
 ## [0.2.4] - Current catalogue, header check in the shared tool list and recorded test counts
 
 - The README now starts with the name and e-mail of the author.

@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 - **The glance data states the counts of the suites of the family:** the exact counts of the host suites and the numbers that the suites of the flasher, the tester, the updater, the vision tool and the web studio collect, so that the READMEs of those repositories and the weekly count agree.
 
+## [0.2.4] - Current catalogue, header check in the shared tool list and recorded test counts
+
 - The README now starts with the name and e-mail of the author.
 
 - **The project catalogue states the current versions:** URTC 0.5.7, URTC-COMMON 0.3.8, URTC-SMART-RACK 0.3.2 and URTC-VISION-TOOL 0.2.6.

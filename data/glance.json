@@ -13,7 +13,7 @@
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3780,
+        "count": 3863,
         "method": "exact"
       }
     },
@@ -34,7 +34,7 @@
     "URTC-FLASHER": {
       "hardware": "simulated",
       "tests": {
-        "count": 1149,
+        "count": 1359,
         "command": "python -m pytest tests -q"
       }
     },
@@ -56,14 +56,14 @@
     "URTC-TESTER": {
       "hardware": "simulated",
       "tests": {
-        "count": 1407,
+        "count": 1477,
         "command": "python -m pytest -q"
       }
     },
     "URTC-UPDATER": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 998,
+        "count": 1022,
         "command": "python -m pytest"
       }
     },

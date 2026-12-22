@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The test counts of the common, flasher, updater and tester repositories are current:** `data/glance.json` states the 3863, 1359, 1022 and 1477 tests the suites collect.
+
 - **The release and firmware-name checks of the doctor read plain ASCII digits and the whole text:** the newest-release tag, the bundled image name and the version key no longer accept non-ASCII digits or a trailing line feed, and a boolean is no longer taken for the recorded test count of a README. Three tests cover it.
 
 - **The test launchers carry the licence line:** `test.sh` and `test.bat` are taken again from the shared tools, with the same header as in the other family; `tools/devtools.lock.json` holds the new hashes.

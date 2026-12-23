@@ -20,7 +20,7 @@
     "URTC-DEVTOOLS": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 191,
+        "count": 338,
         "command": "python -m unittest discover -s tests",
         "method": "exact"
       }
@@ -71,7 +71,7 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 302,
+        "count": 398,
         "command": "pytest"
       }
     },

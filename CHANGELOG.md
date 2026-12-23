@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.5] - Current test counts, stricter release checks of the doctor and tests of the command line
+
+- **The catalogue and the glance data are current:** the catalogue names URTC-COMMON 0.3.9, and `data/glance.json` states the 338 tests of URTC-DEVTOOLS and the 398 of URTC-VISION-TOOL that the suites collect.
+
 - **The test counts of the common, flasher, updater and tester repositories are current:** `data/glance.json` states the 3863, 1359, 1022 and 1477 tests the suites collect.
 
 - **The release and firmware-name checks of the doctor read plain ASCII digits and the whole text:** the newest-release tag, the bundled image name and the version key no longer accept non-ASCII digits or a trailing line feed, and a boolean is no longer taken for the recorded test count of a README. Three tests cover it.

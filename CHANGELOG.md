@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The laser line is named by its real pin:** the security texts say PB9, the line that reaches the drill and laser connector.
+
 ## [0.2.5] - Current test counts, stricter release checks of the doctor and tests of the command line
 
 - **The catalogue and the glance data are current:** the catalogue names URTC-COMMON 0.3.9, and `data/glance.json` states the 338 tests of URTC-DEVTOOLS and the 398 of URTC-VISION-TOOL that the suites collect.

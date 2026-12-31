@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The test counts and the catalogue are current:** `data/glance.json` states the 3913, 1379, 544, 1491, 1034 and 1990 tests of the common, flasher, gateway, tester, updater and web studio suites, and the project catalogue names the current version of every repository.
+
 - **The laser line is named by its real pin:** the security texts say PB9, the line that reaches the drill and laser connector.
 
 ## [0.2.5] - Current test counts, stricter release checks of the doctor and tests of the command line

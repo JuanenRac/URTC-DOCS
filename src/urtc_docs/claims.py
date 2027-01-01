@@ -246,7 +246,7 @@ def over_the_cap(path: Path) -> str:
 
 def save_pending(path: Path, pending: dict[str, dict[str, str]]) -> None:
     about = "Sentences that passed under the older markers and that no person has read next to the code yet. This list only gets shorter."
-    body = {"about": about, "pending": {repo: dict(sorted(pending[repo].items())) for repo in sorted(pending)}}
+    body: dict[str, object] = {"about": about, "pending": {repo: dict(sorted(pending[repo].items())) for repo in sorted(pending)}}
     waiting = sum(len(entries) for entries in pending.values())
     previous = json.loads(path.read_text(encoding="utf-8")).get("cap") if path.is_file() else None
     body["cap"] = waiting if previous is None else min(previous, waiting)

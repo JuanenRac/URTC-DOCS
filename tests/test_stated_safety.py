@@ -105,3 +105,8 @@ def test_a_file_with_a_telling_name_that_no_workflow_runs_is_no_simulation():
 
     assert sync_manifests.simulation_facts(Fake("run: ruff check ."))["ci_simulation"] is False
     assert sync_manifests.simulation_facts(Fake("run: python tests/mock_board.py"))["ci_simulation"] is True
+
+
+def test_a_check_that_is_carried_and_cannot_be_loaded_fails(tmp_path):
+    body = text("tools/ci_validate.py")
+    assert "except ImportError:\n        return []" not in body

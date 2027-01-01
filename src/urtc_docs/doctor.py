@@ -179,7 +179,7 @@ def check_shared_copies(workspace: Path, repos: list[Path]) -> list[Line]:
         if repo.name == "URTC-COMMON":
             continue
         for lock_path in sorted(repo.rglob("urtc_common.lock.json")):
-            if any(part in {"node_modules", ".git", "dist", "build", "__pycache__"} for part in lock_path.parts):
+            if any(part in {"node_modules", ".git", "dist", "build", "__pycache__"} for part in lock_path.relative_to(repo).parts):
                 continue
             label = f"{repo.name}/{lock_path.parent.relative_to(repo).as_posix()}"
             try:

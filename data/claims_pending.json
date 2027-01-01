@@ -97,5 +97,6 @@
    "efac8de6183f": "A wrong or tampered firmware image | A manifest whose does not match the file blocks the flash; every image of",
    "f590b14b47f9": "The workflow is switched off: both jobs run only when the repository variable is (Settings > Secrets and varia"
   }
- }
+ },
+ "cap": 78
 }

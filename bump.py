@@ -31,7 +31,9 @@ def main(argv: list[str]) -> int:
         import json
         sys.path.insert(0, str(ROOT))
         manifest = json.loads((ROOT / "urtc.project.json").read_text(encoding="utf-8"))
-        print(f"current version {manifest['version']}; --dry-run writes nothing")
+        import bump_version
+        major, minor, patch = bump_version.bump(*(int(part) for part in manifest["version"].split(".")[:3]))
+        print(f"current version {manifest['version']}, next version {major}.{minor}.{patch}; --dry-run writes nothing")
         return 0
     run("bump_version.py")
     run("bump_manifest_version.py", "--sync")

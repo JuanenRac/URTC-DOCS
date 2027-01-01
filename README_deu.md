@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ehrlicher Zwischenstand: Was heute wirklich läuft:** dieses Repository enthält Dokumente und kleine Werkzeuge. Die Werkzeuge (der Katalog-Generator, der Marken-Generator, der README-Generator, die Veröffentlichungsprüfung und die Familienprüfung) sind echt und haben Unit-Tests, die in der CI laufen; der nächtliche Workflow führt sie gegen die übrigen Repositories der Familie aus. Die Dokumente sind aus den READMEs, Manifesten, Änderungsprotokollen und Dokumenten dieser Repositories geschrieben, wie sie für diese Version gelesen wurden, und eine Aussage, die sich nicht auf ein Repository zurückführen ließ, ist als solche gekennzeichnet. Nichts davon ist ein Hardwaretest: Die Fähigkeitenmatrix sagt für jede Fähigkeit, ob sie nur simuliert, auf einem Computer getestet oder auf echter Hardware ausgeführt wurde, und das Firmware-Repository gibt an, dass noch keine bestückte Platine existiert.
+**Ehrlicher Zwischenstand: Was heute wirklich läuft:** dieses Repository enthält Dokumente und kleine Werkzeuge. Die Werkzeuge (der Katalog-Generator, der Marken-Generator, der README-Generator, die Veröffentlichungsprüfung und die Familienprüfung) sind echt und haben Unit-Tests, die in der CI laufen; ein von Hand gestarteter Workflow führt sie gegen die übrigen Repositories der Familie aus. Die Dokumente sind aus den READMEs, Manifesten, Änderungsprotokollen und Dokumenten dieser Repositories geschrieben, wie sie für diese Version gelesen wurden, und eine Aussage, die sich nicht auf ein Repository zurückführen ließ, ist als solche gekennzeichnet. Nichts davon ist ein Hardwaretest: Die Fähigkeitenmatrix sagt für jede Fähigkeit, ob sie nur simuliert, auf einem Computer getestet oder auf echter Hardware ausgeführt wurde, und Firmware und PC-Werkzeuge wurden nur am Prüfplatz mit einer echten Platine erprobt, nicht im täglichen Einsatz.
 
 ---
 
-> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem, und es existiert noch keine bestückte URTC-Platine. Der Haupt-Bootloader prüft Firmware-Images mit CRC32 und einem Ed25519-Eintrag gegen eine Tabelle öffentlicher Schlüssel und speichert kein Geheimnis; offizielle Releases sind mit dem Image-Signaturschlüssel der Releases signiert, Bench-Builds vertrauen dagegen einem öffentlichen Entwicklungsschlüssel (`signing_key_kind: dev`), sodass jeder ein von einem Bench-Bootloader akzeptiertes Image erzeugen kann; an eine echte Platine wurde noch nichts gesendet. Lesen Sie die [Sicherheitsbasis](docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](docs/THREAT_MODEL.md), bevor Sie sich bei der Sicherheit einer Person auf eine Aussage in diesem Repository verlassen.
+> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem, und die Werkzeugkopfplatine wurde bisher nur auf der Werkbank erprobt, nicht im täglichen Einsatz. Der Haupt-Bootloader prüft Firmware-Images mit CRC32 und einem Ed25519-Eintrag gegen eine Tabelle öffentlicher Schlüssel und speichert kein Geheimnis; offizielle Releases sind mit dem Image-Signaturschlüssel der Releases signiert, Bench-Builds vertrauen dagegen einem öffentlichen Entwicklungsschlüssel (`signing_key_kind: dev`), sodass jeder ein von einem Bench-Bootloader akzeptiertes Image erzeugen kann; der Stopp über CAN, mehrere Köpfe an einem Bus und das Werkzeugmagazin wurden nicht auf Platinen erprobt. Lesen Sie die [Sicherheitsbasis](docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](docs/THREAT_MODEL.md), bevor Sie sich bei der Sicherheit einer Person auf eine Aussage in diesem Repository verlassen.
 
 ## 📋 Auf einen Blick
 
@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.5` |
 | Reifegrad | Funktionsfähig |
-| Tests | 319 |
+| Tests | 328 |
 | Technik | Markdown / Mermaid / Python / SVG |
 | Ziel | Der PC der Person, die es benutzt |
 | Auf echter Hardware | Nicht zutreffend: nichts hiervon läuft auf Hardware |
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | --- | :---: | --- |
 | Software | 🟢 | Die Generatoren für Katalog, Marke und READMEs sowie die Prüfungen von Veröffentlichung, Aussagen und Familie laufen auf einem Computer; keine Hardware beteiligt. |
 | Tests | 🟢 | Die Testsuite besteht bei jedem Push in der CI, unter Linux und unter Windows. |
-| Prüfungen über die Familie | 🟡 | Der nächtliche Lauf holt jedes Repository der Familie und vergleicht deren Übersichtstabellen, Aussagen und die Struktur des Katalogs; eine veraltete Version im Katalog wird gemeldet, lässt die Nacht aber nicht scheitern. Simulierte Nächte über ein virtuelles Ökosystem üben dieselben Prüfungen (Fehler, Reparaturen, Releases); Nächte über echte Tage wurden noch nicht beobachtet. |
+| Prüfungen über die Familie | 🟡 | Der von Hand gestartete Familienlauf holt jedes Repository der Familie und vergleicht deren Übersichtstabellen, Aussagen und die Struktur des Katalogs; eine veraltete Version im Katalog wird gemeldet, lässt den Lauf aber nicht scheitern. Simulierte Nächte über ein virtuelles Ökosystem üben dieselben Prüfungen (Fehler, Reparaturen, Releases); Nächte über echte Tage wurden noch nicht beobachtet. |
 | Sicherheitsdokumente | 🟡 | Die Sicherheitsgrundlage und das Bedrohungsmodell sind aus den anderen Repositorys geschrieben, so wie sie gelesen wurden; niemand außerhalb des Projekts hat sie geprüft. |
 | Dokumentation | 🟡 | README in acht Sprachen und Referenzdokumente; die Übersetzungen wurden nicht von Muttersprachlern geprüft. |
 
@@ -103,7 +103,7 @@ python -m pytest tests -q                            # die Unit-Tests der Werkze
 
 ## 🧪 Tests
 
-Die Suite hat 319 Tests (`python -m pytest tests -q`). Sie führen die Generatoren für Katalog, Marke, Auf-einen-Blick-Tabellen, Statustabellen und READMEs auf Testdaten aus, die Prüfungen von Aussagen, geteilten Dateien, Veröffentlichung und den Doctor, die Konformitätsvektoren der CAN-Notizen und stellen sicher, dass die READMEs dieses Repositorys genau das sind, was der Generator schreibt.
+Die Suite hat 328 Tests (`python -m pytest tests -q`). Sie führen die Generatoren für Katalog, Marke, Auf-einen-Blick-Tabellen, Statustabellen und READMEs auf Testdaten aus, die Prüfungen von Aussagen, geteilten Dateien, Veröffentlichung und den Doctor, die Konformitätsvektoren der CAN-Notizen und stellen sicher, dass die READMEs dieses Repositorys genau das sind, was der Generator schreibt.
 
 ## 🏗️ Build und Veröffentlichung
 
@@ -150,7 +150,7 @@ URTC-DOCS/
 **Bekannte Grenzen heute**
 
 * Die Sicherheitsbasis und das Bedrohungsmodell sind aus den anderen Repositories geschrieben, wie sie gelesen wurden; niemand außerhalb des Projekts hat sie geprüft.
-* Der nächtliche Lauf holt jedes Repository der Familie und vergleicht deren Übersichtstabellen, Aussagen und Katalogstruktur; eine veraltete Version im Katalog wird gemeldet, lässt die Nacht aber nicht fehlschlagen.
+* Der von Hand gestartete Familienlauf holt jedes Repository der Familie und vergleicht deren Übersichtstabellen, Aussagen und Katalogstruktur; eine veraltete Version im Katalog wird gemeldet, lässt den Lauf aber nicht fehlschlagen.
 * Die Dokumente beschreiben Software; es ist keine Hardware beteiligt, und keine Aussage über Platinen wurde auf einer Platine geprüft.
 
 **Als Nächstes**

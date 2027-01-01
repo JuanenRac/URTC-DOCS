@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Aviso de honestidad: qué funciona hoy de verdad:** este repositorio contiene documentos y herramientas pequeñas. Las herramientas (el generador del catálogo, el de la marca, el de los README, la comprobación de publicación y la comprobación de la familia) son reales y tienen pruebas unitarias que se ejecutan en CI; el flujo nocturno las ejecuta contra los demás repositorios de la familia. Los documentos se han escrito a partir de los README, manifiestos, registros de cambios y documentos de esos repositorios tal como se leyeron para esta versión, y una afirmación que no se pudo rastrear hasta un repositorio queda señalada como tal. Nada de esto es una prueba de hardware: la matriz de capacidades dice, para cada capacidad, si solo se simuló, se probó en un ordenador o se ejecutó en hardware real, y el repositorio del firmware indica que todavía no existe ninguna placa montada.
+**Aviso de honestidad: qué funciona hoy de verdad:** este repositorio contiene documentos y herramientas pequeñas. Las herramientas (el generador del catálogo, el de la marca, el de los README, la comprobación de publicación y la comprobación de la familia) son reales y tienen pruebas unitarias que se ejecutan en CI; un flujo lanzado a mano las ejecuta contra los demás repositorios de la familia. Los documentos se han escrito a partir de los README, manifiestos, registros de cambios y documentos de esos repositorios tal como se leyeron para esta versión, y una afirmación que no se pudo rastrear hasta un repositorio queda señalada como tal. Nada de esto es una prueba de hardware: la matriz de capacidades dice, para cada capacidad, si solo se simuló, se probó en un ordenador o se ejecutó en hardware real, y el firmware y las herramientas de PC solo se han probado en banco con una placa real, no en uso diario.
 
 ---
 
-> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado y todavía no existe ninguna placa URTC poblada. El bootloader principal comprueba las imágenes de firmware con CRC32 y un registro Ed25519 frente a una tabla de claves públicas, y no guarda ningún secreto; las versiones oficiales se firman con la clave de firma de imágenes de la versión, mientras que las compilaciones de banco confían en una clave pública de desarrollo (`signing_key_kind: dev`), así que cualquiera puede producir una imagen que un bootloader de banco acepte; no se ha transmitido nada a una placa real. Lee la [línea base de seguridad](docs/SECURITY_BASELINE.md) y el [modelo de amenazas](docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de este repositorio sobre la seguridad de una persona.
+> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado y la placa del cabezal solo se ha probado en banco, no en uso diario. El bootloader principal comprueba las imágenes de firmware con CRC32 y un registro Ed25519 frente a una tabla de claves públicas, y no guarda ningún secreto; las versiones oficiales se firman con la clave de firma de imágenes de la versión, mientras que las compilaciones de banco confían en una clave pública de desarrollo (`signing_key_kind: dev`), así que cualquiera puede producir una imagen que un bootloader de banco acepte; la parada por CAN, varios cabezales en un bus y el soporte de herramientas no se han probado en placas. Lee la [línea base de seguridad](docs/SECURITY_BASELINE.md) y el [modelo de amenazas](docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de este repositorio sobre la seguridad de una persona.
 
 ## 📋 De un vistazo
 
@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.2.5` |
 | Madurez | Funcional |
-| Tests | 319 |
+| Tests | 328 |
 | Tecnología | Markdown / Mermaid / Python / SVG |
 | Destino | El PC de quien lo usa |
 | En hardware real | No aplica: nada de esto se ejecuta en hardware |
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | --- | :---: | --- |
 | Software | 🟢 | Los generadores del catálogo, de la marca y de los README, y las comprobaciones de la publicación, de las afirmaciones y de la familia, funcionan en un ordenador; no interviene hardware. |
 | Pruebas | 🟢 | La batería de pruebas pasa en la CI, en Linux y en Windows, en cada subida. |
-| Comprobaciones de toda la familia | 🟡 | La ejecución nocturna descarga cada repositorio de la familia y compara sus tablas resumen, afirmaciones y estructura del catálogo; una versión desfasada en el catálogo se avisa pero no hace fallar la noche. Noches simuladas sobre un ecosistema virtual ejercitan las mismas comprobaciones (fallos, reparaciones, versiones); aún no se han observado noches a lo largo de días reales. |
+| Comprobaciones de toda la familia | 🟡 | La pasada de la familia, lanzada a mano, descarga cada repositorio de la familia y compara sus tablas resumen, afirmaciones y estructura del catálogo; una versión desfasada en el catálogo se avisa pero no hace fallar la pasada. Noches simuladas sobre un ecosistema virtual ejercitan las mismas comprobaciones (fallos, reparaciones, versiones); aún no se han observado noches a lo largo de días reales. |
 | Documentos de seguridad | 🟡 | La base de seguridad y el modelo de amenazas se escriben a partir de los demás repositorios tal como se leyeron; nadie ajeno al proyecto los ha revisado. |
 | Documentación | 🟡 | README en ocho idiomas y documentos de referencia; las traducciones no las ha revisado ningún hablante nativo. |
 
@@ -103,7 +103,7 @@ python -m pytest tests -q                            # las pruebas unitarias de 
 
 ## 🧪 Pruebas
 
-La suite tiene 319 pruebas (`python -m pytest tests -q`). Ejecutan sobre ejemplos de prueba los generadores del catálogo, la marca, las tablas De un vistazo, las de estado y los README; las comprobaciones de afirmaciones, archivos compartidos, publicación y el doctor; los vectores de conformidad de las notas CAN, y comprueban que los README de este repositorio son exactamente lo que escribe el generador.
+La suite tiene 328 pruebas (`python -m pytest tests -q`). Ejecutan sobre ejemplos de prueba los generadores del catálogo, la marca, las tablas De un vistazo, las de estado y los README; las comprobaciones de afirmaciones, archivos compartidos, publicación y el doctor; los vectores de conformidad de las notas CAN, y comprueban que los README de este repositorio son exactamente lo que escribe el generador.
 
 ## 🏗️ Compilación y publicación
 
@@ -150,7 +150,7 @@ URTC-DOCS/
 **Límites conocidos hoy**
 
 * La base de seguridad y el modelo de amenazas se escriben a partir de los demás repositorios tal como se leyeron; nadie ajeno al proyecto los ha revisado.
-* La ejecución nocturna descarga todos los repositorios de la familia y compara sus tablas resumen, afirmaciones y estructura del catálogo; una versión desfasada en el catálogo se señala pero no hace fallar la noche.
+* La pasada de la familia, lanzada a mano, descarga todos los repositorios de la familia y compara sus tablas resumen, afirmaciones y estructura del catálogo; una versión desfasada en el catálogo se señala pero no hace fallar la pasada.
 * Los documentos describen software; no interviene hardware y ninguna afirmación sobre placas se ha comprobado en una placa.
 
 **Siguiente**

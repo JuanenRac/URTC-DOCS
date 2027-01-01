@@ -97,6 +97,13 @@ def public_ip(text: str) -> bool:
     return address.is_global and not address.is_multicast and not text.startswith(("0.", "255."))
 
 
+CHUNK, OVERLAP = 2000, 200    # a long line is scanned in pieces that overlap, so that nothing in it goes unread
+
+
+def pieces(line: str) -> list[str]:
+    return [line[start:start + CHUNK] for start in range(0, max(1, len(line) - OVERLAP), CHUNK - OVERLAP)]
+
+
 def scan_text(name: str, where: str, text: str, findings: list[Finding], *, document: bool = False, fixture: bool = False) -> None:
     """Scan the lines of one text.
 
@@ -106,9 +113,7 @@ def scan_text(name: str, where: str, text: str, findings: list[Finding], *, docu
     """
     kind_of_fixture = "REVIEW" if fixture else "BLOCK"
     suffix = " (in a test fixture)" if fixture else ""
-    for number, line in enumerate(text.splitlines(), 1):
-        if len(line) > 2000:
-            continue
+    for number, line in ((n, piece) for n, whole in enumerate(text.splitlines(), 1) for piece in pieces(whole)):
         ref = f"{where}:{number}"
         if PRIVATE_KEY.search(line):
             findings.append((kind_of_fixture, name, ref, "private key" + suffix))
@@ -179,7 +184,7 @@ def check_history(repo: Path, ref: str | None, findings: list[Finding]) -> None:
             if BAD_PATH.search(path) and ("path", path) not in seen:
                 seen.add(("path", path))
                 findings.append(("BLOCK", name, f"{path} @ {revision[:10]}", "a secrets, key or environment file was tracked in the history"))
-    diff = git(repo, "log", ref or "--all", "-p", "--no-color", "-M", "--diff-filter=MDR", "--unified=0", "--format=commit %h", check=False)
+    diff = git(repo, "log", ref or "--all", "-p", "--no-color", "-M", "--diff-filter=MDR", "--unified=0", "--format=commit %h")
     current = current_path = ""
     for line in diff.splitlines():
         if line.startswith("commit "):
@@ -212,6 +217,7 @@ def check_repo(repo: Path, history: bool = False, ref: str | None = None) -> lis
         try:
             text = (repo / path).read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
+            findings.append(("REVIEW", name, path, "not read: the file is not UTF-8 text"))
             continue
         scan_text(name, path, text, findings, document=suffix in {".md", ".txt"}, fixture=bool(FIXTURE_PATH.search(path)))
     check_commits(repo, ref, findings)

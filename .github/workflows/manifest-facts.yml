@@ -1,9 +1,9 @@
 # =============================================================================
-# URTC-DOCS - the manifests of the family against the facts that can be computed (nightly)
+# URTC-DOCS - the manifests of the family against the facts that can be computed (started by hand)
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# Every night every repository of the family is fetched next to this one and tools/sync_manifests.py compares its manifest with what can be
+# When started by hand (no schedule) every repository of the family is fetched next to this one and tools/sync_manifests.py compares its manifest with what can be
 # computed (shipped version, changelog, tests, simulation in CI, newest release, last run of main). A contradiction fails the night and
 # opens one issue. When data/manifest_facts.json changed, ONE grouped pull request carries it; nothing is committed to main directly.
 # The pull request is opened with the token of the run (no secret, no personal token). GitHub does not start the checks of a repository for a branch or a pull

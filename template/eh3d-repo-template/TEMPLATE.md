@@ -13,6 +13,10 @@ written `<REPO>` here and replaced by the real name when a file is put into a re
 | `tools/pretty_run.py` | the live panel of the build and test scripts (a line per step, the number of tests, a summary) |
 | `tools/_readme_svg.py`, `tools/make_architecture.py`, `tools/make_structure.py` | the pictures of the README: the Architecture diagram (from `docs/architecture.json`) and the Repository Structure tree and picture (from `docs/structure.json`); see their documentation in the shared tools repository of the family |
 | `bump_manifest_version.py` | the manifest version bumper |
+| `tools/build_test.py`, `tools/run_host_tests.py` | the build check that changes no version, and the runner of the host tests |
+| `tools/status_lights.py` | the check that no light of the "Project status" table is above what the manifest allows |
+| `tools/universal_readme_check.py` | the check of the common layout of the README |
+| `test.sh`, `test.bat` | the launchers of the tests |
 
 ```
 python tools/sync_repo_tools.py            # list the copies that differ from the template

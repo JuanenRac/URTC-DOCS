@@ -187,7 +187,7 @@ def validate_local_markdown_links() -> None:
     """Reject broken relative file links without probing external URLs."""
     broken: list[str] = []
     for markdown_path in ROOT.rglob("*.md"):
-        if any(part in MARKDOWN_EXCLUDED_DIRECTORIES for part in markdown_path.parts):
+        if any(part in MARKDOWN_EXCLUDED_DIRECTORIES for part in markdown_path.relative_to(ROOT).parts):
             continue
         text = markdown_path.read_text(encoding="utf-8", errors="replace")
         for line_number, line in enumerate(text.splitlines(), start=1):
@@ -226,31 +226,28 @@ def validate_evidence(manifest: dict) -> None:
 
 def _universal_readme_ci(root: Path) -> list[str]:
     """The layout of the README (22 sections in a fixed order, in the eight languages): a warning until the family has migrated; see tools/universal_readme_check.py."""
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import universal_readme_check
-    except ImportError:
-        return []
+    if not Path(__file__).with_name("universal_readme_check.py").is_file():
+        return []    # this repository does not carry the check
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import universal_readme_check    # a check that is carried and cannot be loaded is a failure, not a skip
     return universal_readme_check.run_in_ci(root)
 
 
 def _status_lights_ci(root: Path) -> list[str]:
     """No light of the "Project status" table above what the manifest (maturity, evidence) allows; see tools/status_lights.py."""
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import status_lights
-    except ImportError:
-        return []
+    if not Path(__file__).with_name("status_lights.py").is_file():
+        return []    # this repository does not carry the check
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import status_lights    # a check that is carried and cannot be loaded is a failure, not a skip
     return status_lights.run_in_ci(root)
 
 
 def _manifest_facts_ci(root: Path) -> list[str]:
     """The manifest agrees with what can be computed about the repository (shipped version, changelog, tests, simulation); see tools/sync_manifests.py."""
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import sync_manifests
-    except ImportError:
-        return []
+    if not Path(__file__).with_name("sync_manifests.py").is_file():
+        return []    # this repository does not carry the check
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sync_manifests    # a check that is carried and cannot be loaded is a failure, not a skip
     return sync_manifests.run_in_ci(root)
 
 

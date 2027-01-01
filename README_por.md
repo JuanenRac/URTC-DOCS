@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ponto de honestidade: o que funciona mesmo hoje:** este repositório contém documentos e pequenas ferramentas. As ferramentas (o gerador do catálogo, o da marca, o dos README, a verificação de publicação e a verificação da família) são reais e têm testes unitários executados na CI; o fluxo noturno executa-as sobre os restantes repositórios da família. Os documentos são escritos a partir dos README, manifestos, registos de alterações e documentos desses repositórios tal como foram lidos para esta versão, e uma afirmação que não se conseguiu rastrear até um repositório fica assinalada como tal. Nada aqui é um teste de hardware: a matriz de capacidades diz, para cada capacidade, se foi apenas simulada, testada num computador ou executada em hardware real, e o repositório do firmware indica que ainda não existe nenhuma placa montada.
+**Ponto de honestidade: o que funciona mesmo hoje:** este repositório contém documentos e pequenas ferramentas. As ferramentas (o gerador do catálogo, o da marca, o dos README, a verificação de publicação e a verificação da família) são reais e têm testes unitários executados na CI; um fluxo lançado à mão executa-as sobre os restantes repositórios da família. Os documentos são escritos a partir dos README, manifestos, registos de alterações e documentos desses repositórios tal como foram lidos para esta versão, e uma afirmação que não se conseguiu rastrear até um repositório fica assinalada como tal. Nada aqui é um teste de hardware: a matriz de capacidades diz, para cada capacidade, se foi apenas simulada, testada num computador ou executada em hardware real, e o firmware e as ferramentas de PC só foram experimentados em bancada com uma placa real, não em uso diário.
 
 ---
 
-> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado e ainda não existe nenhuma placa URTC montada. O bootloader principal verifica as imagens de firmware com CRC32 e um registo Ed25519 face a uma tabela de chaves públicas e não guarda nenhum segredo; as versões oficiais são assinadas com a chave de assinatura de imagens das versões, enquanto as compilações de bancada confiam numa chave pública de desenvolvimento (`signing_key_kind: dev`), pelo que qualquer pessoa pode produzir uma imagem que um bootloader de bancada aceita; nada foi transmitido a uma placa real. Leia a [base de segurança](docs/SECURITY_BASELINE.md) e o [modelo de ameaças](docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação deste repositório sobre a segurança de uma pessoa.
+> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado e a placa da cabeça só foi experimentada em bancada, não em uso diário. O bootloader principal verifica as imagens de firmware com CRC32 e um registo Ed25519 face a uma tabela de chaves públicas e não guarda nenhum segredo; as versões oficiais são assinadas com a chave de assinatura de imagens das versões, enquanto as compilações de bancada confiam numa chave pública de desenvolvimento (`signing_key_kind: dev`), pelo que qualquer pessoa pode produzir uma imagem que um bootloader de bancada aceita; a paragem por CAN, várias cabeças num barramento e o suporte de ferramentas não foram experimentados em placas. Leia a [base de segurança](docs/SECURITY_BASELINE.md) e o [modelo de ameaças](docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação deste repositório sobre a segurança de uma pessoa.
 
 ## 📋 Num relance
 
@@ -36,7 +36,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.2.5` |
 | Maturidade | Funcional |
-| Testes | 319 |
+| Testes | 328 |
 | Tecnologia | Markdown / Mermaid / Python / SVG |
 | Destino | O PC de quem o usa |
 | Em hardware real | Não aplicável: nada aqui corre em hardware |
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | --- | :---: | --- |
 | Software | 🟢 | Os geradores do catálogo, da marca e dos README, e as verificações da publicação, das afirmações e da família, funcionam num computador; não envolve hardware. |
 | Testes | 🟢 | A bateria de testes passa na CI, em Linux e em Windows, em cada envio. |
-| Verificações de toda a família | 🟡 | A execução noturna obtém cada repositório da família e compara as suas tabelas-resumo, afirmações e a estrutura do catálogo; uma versão desatualizada no catálogo é assinalada, mas não faz falhar a noite. Noites simuladas sobre um ecossistema virtual exercitam as mesmas verificações (falhas, reparações, versões); noites ao longo de dias reais ainda não foram observadas. |
+| Verificações de toda a família | 🟡 | A execução da família, lançada à mão, obtém cada repositório da família e compara as suas tabelas-resumo, afirmações e a estrutura do catálogo; uma versão desatualizada no catálogo é assinalada, mas não faz falhar a noite. Noites simuladas sobre um ecossistema virtual exercitam as mesmas verificações (falhas, reparações, versões); noites ao longo de dias reais ainda não foram observadas. |
 | Documentos de segurança | 🟡 | A base de segurança e o modelo de ameaças são escritos a partir dos outros repositórios tal como foram lidos; ninguém fora do projeto os reviu. |
 | Documentação | 🟡 | README em oito línguas e documentos de referência; as traduções não foram revistas por falantes nativos. |
 
@@ -103,7 +103,7 @@ python -m pytest tests -q                            # os testes unitários das 
 
 ## 🧪 Testes
 
-O conjunto tem 319 testes (`python -m pytest tests -q`). Executam, sobre dados de teste, os geradores do catálogo, da marca, das tabelas Num relance, das tabelas de estado e dos README, as verificações de afirmações, ficheiros partilhados, publicação e o doctor, os vetores de conformidade das notas CAN, e verificam que os README deste repositório são exatamente o que o gerador escreve.
+O conjunto tem 328 testes (`python -m pytest tests -q`). Executam, sobre dados de teste, os geradores do catálogo, da marca, das tabelas Num relance, das tabelas de estado e dos README, as verificações de afirmações, ficheiros partilhados, publicação e o doctor, os vetores de conformidade das notas CAN, e verificam que os README deste repositório são exatamente o que o gerador escreve.
 
 ## 🏗️ Compilação e publicação
 
@@ -150,7 +150,7 @@ URTC-DOCS/
 **Limites conhecidos hoje**
 
 * A base de segurança e o modelo de ameaças são escritos a partir dos outros repositórios tal como foram lidos; ninguém fora do projeto os reviu.
-* A execução noturna obtém todos os repositórios da família e compara as suas tabelas-resumo, afirmações e estrutura do catálogo; uma versão desatualizada no catálogo é assinalada mas não faz a noite falhar.
+* A execução da família, lançada à mão, obtém todos os repositórios da família e compara as suas tabelas-resumo, afirmações e estrutura do catálogo; uma versão desatualizada no catálogo é assinalada mas não faz a noite falhar.
 * Os documentos descrevem software; não há hardware envolvido e nenhuma afirmação sobre placas foi verificada numa placa.
 
 **A seguir**

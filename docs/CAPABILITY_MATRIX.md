@@ -23,15 +23,15 @@ What each capability is *today*, said the same way for every repository. It is w
 
 A unit test, a simulator and a bench result are different claims, and a lighter one never stands in for a heavier one. The README of URTC-FLASHER gives the reason in its own words: two defects (an image that could never be installed because the last partial page was never acknowledged, and a read-back that dropped its last frame) passed the tests precisely because the simulation was more forgiving than the real bootloader.
 
-**The one fact that colours every row:** no populated URTC board exists yet. Nothing in the ecosystem has been measured on one, and nothing here reaches **In use** or **Verified** for a board-facing capability. Nothing has been transmitted to a real board by any of the three PC tools.
+**The one fact that colours every row:** a populated URTC board has been tried on a bench (the manifests of the firmware, the flasher, the tester, the web studio and the gateway record it), and it is not in daily use. Of the heads that can burn only the soldering iron was tried, and no record says which versions ran or which functions were exercised, so a row stays at the level its tests give it and nothing reaches **In use** or **Verified** for a board-facing capability.
 
-**A caution about the `maturity` field.** The manifests of URTC-FLASHER, URTC-TESTER, URTC-WEB-STUDIO, URTC-SMART-RACK and URTC-VISION-TOOL say `functional`, whose definition in the SDK is "exercised against some real target", and their READMEs state that no run against a real board has happened. The manifest of URTC-UPDATER says `established` ("sustained real use in this ecosystem's own deployment"): it is a program of the PC that updates the repositories, and what it records as evidence is a simulator. The field therefore cannot be read as hardware verification; read this matrix instead. The SDK's definition of `functional` cites `URTC` as "firmware flashed and running real physical tool heads", while the firmware README says no populated board exists; one of the two statements is out of date **(open question for the owner)**.
+**A caution about the `maturity` field.** The manifests of URTC-SMART-RACK and URTC-VISION-TOOL say `functional`, whose definition in the SDK is "exercised against some real target", and no board of theirs exists. The manifest of URTC-UPDATER says `established`: it is a program of the PC that updates the repositories, and what it records as evidence is a simulator. The field therefore cannot be read as hardware verification; read this matrix instead.
 
 ## Firmware: URTC
 
 | Capability | Level | Evidence and limits |
 |---|---|---|
-| Main application, 25 tool profiles, thermal PID loops, per-tool telemetry and watchdogs | Builds | The README calls it feature-complete; the full ARM build of the four components was run for the newest release. No board. |
+| Main application, 25 tool profiles, thermal PID loops, per-tool telemetry and watchdogs | Builds | The README calls it feature-complete; the full ARM build of the four components was run for the newest release. A board has been run on the bench; the record does not go function by function. |
 | Thermal-runaway guard (`thermal_guard.c`) | Local | Host test with a simulated heater (`tests/test_thermal_guard.c`). The limits (449 C iron, 310 C hotend) were never measured on a heater. |
 | CAN dispatch routing, lifetime thermal counters, MLX90640 driver logic (with a fake I2C), version wire format | Local | Host-native C tests; the version wire helpers run under the address and undefined-behaviour sanitizers in the build script. 38 host suites in all compile the firmware sources against a fake HAL (`tests/host_hal/`), run under the sanitizers and `gcc -fanalyzer`, and are held to a coverage floor (95 percent of the lines of the 78 sources they compile; the CI floor is 90). |
 | Main bootloader: golden-image A/B update, CRC32 and an Ed25519 record verified in a backup slot before the copy, signed anti-rollback counter | Builds | "Compiles and links clean"; the README asks for a bench test before trusting it unattended. |
@@ -39,7 +39,7 @@ A unit test, a simulator and a bench result are different claims, and a lighter 
 | Several tool heads on one CAN bus (multinode): node address from the ID jumpers, discovery, selection of the one active head, per-node status, safe stop, address-conflict detection, a persistent switch that is off by default | Local | Implemented in the main application (0.3.8) and tested on the host only (`tests/test_multinode.c`, under the address and undefined-behaviour sanitizers; it also checks that with the switch off the receive path and every identifier are those of a single head). The bus-level behaviour of two real boards, the timing and the safe state on real outputs were never tried; no host program uses it yet. |
 | Firmware PATCH number over CAN (`0x7E9` and the extended frames) | Local | Wire helpers tested on the host; the changelog says the new frames are "not verified on a physical board". |
 | Firmware images and signatures published as release assets | Local | The newest release carries the images, their signatures and the index `firmware_manifest.json`; the build script, the asset check and its tests exist. **The published application images are signed with the release image-signing key** (`signing_key_kind: release` in their manifests, with an Ed25519 record in the `.imgsig` file); only bench builds are signed with the public development key (`signing_key_kind: dev`). |
-| Release-key signing (`URTC_SIGNING_KEY_FILE`, `URTC_RELEASE=1`) | Builds | Implemented in the build script and `firmware_signing.py`; no release image uses it at the time of reading. |
+| Release-key signing (`URTC_SIGNING_KEY_FILE`, `URTC_RELEASE=1`) | Local | Implemented in the build script and the signing tools; the application images of the newest release carry the release key (row above). |
 | Ed25519 record verified by the main bootloader against a table of public keys (no secret in the bootloader) | Builds | Host-tested with valid, unknown, revoked, wrong-board and wrong-counter records; never run on a board. The expansion slave does not verify it itself (the main board does, see `docs/FIRMWARE_SIGNING.TXT`). |
 | Hardware design | Absent | Schematic and BOM are "still being finalized". |
 
@@ -84,7 +84,7 @@ A unit test, a simulator and a bench result are different claims, and a lighter 
 |---|---|---|
 | SLCAN parsing, request/answer matching, image and manifest checks, tool limits, confirmations, simulator separation, trace export, eight languages | Local | Vitest; `npm run lint` type-checks. |
 | Flasher Studio, Tester Studio, the bus analyser | Builds | "Real code verified only by those tests, type-checking and code review", plus the end-to-end checks in a real Chromium (Playwright) against a model of the adapter and the board. |
-| Web Serial transport | Emulated | Driven by the end-to-end checks through a model of the adapter and the board that sits behind `navigator.serial` (`e2e/support/fakeBoard.ts`); never run against a USB-CAN adapter. |
+| Web Serial transport | Emulated | Driven by the end-to-end checks through a model of the adapter and the board that sits behind `navigator.serial` (`e2e/support/fakeBoard.ts`); firmware update and tool control were also tried once with a real board on a bench. |
 | Works offline and can be installed (service worker, web app manifest, notice of a newer version) | Emulated | Checked in a real Chromium with the network switched off; the copy never keeps the GitHub API. Nothing is published: GitHub Pages is switched off until the owner turns it on. |
 | Several tool heads on one bus (Heads window) | Emulated | `src/lib/nodePicker.ts` is held to the same shared vectors as the flasher and the tester; tried against a model of the bus only. |
 | Control, OLED, Specs/BOM and Thermal IR tabs | Local | Labelled sandbox tabs with no CAN traffic. The thermal view there is generated noise, not a sensor reading. |
@@ -97,7 +97,7 @@ A unit test, a simulator and a bench result are different claims, and a lighter 
 
 | Capability | Level | Evidence and limits |
 |---|---|---|
-| Tool-ID decoding, lifecycle tracking, pre-heat decision, rack command protocol with CRC8, command validation, link watchdog, multi-slot inventory | Local | Host-native C tests: 467 assertions, the number the README and the manifest both quote. The serial deframer is held to 19 shared streams of bytes with their arrival times, and the host tests are held to a coverage floor. |
+| Tool-ID decoding, lifecycle tracking, pre-heat decision, rack command protocol with CRC8, command validation, link watchdog, multi-slot inventory | Local | Host-native C tests: the number of assertions is the one its README and manifest quote. The serial deframer is held to 19 shared streams of bytes with their arrival times, and the host tests are held to a coverage floor. |
 | Rack CRC-8 shared with the vision link (header copied from URTC-COMMON and checked against its lock) and checked against the shared vectors | Local | Host-native C tests run the vectors that URTC-COMMON writes as C tables; no board. |
 | Minimum interval between two commands accepted for one tool (20 ms by default, a build option; a safe state and a retransmission are never held back) | Local | Host-native C tests with the shared limiter of URTC-COMMON; no board. |
 | Serial frame version 2 (every multi-byte value big-endian, version 1 refused) | Local | Held to the shared vectors of URTC-COMMON; no board. |
@@ -108,9 +108,9 @@ A unit test, a simulator and a bench result are different claims, and a lighter 
 
 | Capability | Level | Evidence and limits |
 |---|---|---|
-| Sensor frame protocol (versioned framing, CRC8), range validation, rate limiter, diagnostics counters | Local | 165 host-native assertions, run by the CI through `build_firmware.sh`, with a coverage floor on the lines of `src/`. |
+| Sensor frame protocol (versioned framing, CRC8), range validation, rate limiter, diagnostics counters | Local | Host-native assertions, run by the CI through `build_firmware.sh`, with a coverage floor on the lines of `src/`. |
 | Vision CRC-8 shared with the rack (header copied from URTC-COMMON and checked against its lock) and checked against the shared vectors | Local | Host-native C tests run the vectors that URTC-COMMON writes as C tables; no board. |
-| Python vision companion: synthetic frames, false colour, RGB-to-thermal ROI alignment, temperature statistics, inspection by region, sensor drift, rack check over time | Local | 135 pytest cases (the count the README and the manifest quote), run in CI with a coverage floor. |
+| Python vision companion: synthetic frames, false colour, RGB-to-thermal ROI alignment, temperature statistics, inspection by region, sensor drift, rack check over time | Local | pytest cases (counted in the README of the repository), run in CI with a coverage floor. |
 | `capture`: the thermal image of a URTC head through a serial CAN adapter | Emulated | Played against a simulated SLCAN adapter and head only. |
 | Reading a real MLX9064x or RGB camera, per-pixel calibration | Absent | Needs a board and cameras. |
 
@@ -120,7 +120,7 @@ A unit test, a simulator and a bench result are different claims, and a lighter 
 |---|---|---|
 | Manifest discovery, version comparison, commit comparison | Local | Own tests, including a local HTTP fixture server and temporary git repositories with a local bare remote. |
 | Install and update: clone, stage, build-test, promote, keep the previous checkout as a backup | Local | Run once end to end against GitHub in an isolated workspace: a clean install and a later update of a real repository (106 own tests passing in that run). One documented run is not sustained use. |
-| Commit-signature policy | Local | `warn` by default (installs and says so), `require` refuses an unsigned candidate before anything is read; both have tests. |
+| Commit-signature policy | Local | `require` by default (an unsigned candidate is refused before anything is read), `warn` installs it and says so; both have tests. |
 | QML screens | Local | The window and its dialogs are loaded offscreen in the tests (they open and answer); how they look is checked by eye. |
 | Install a program from the signed package of its release (list, check, install, rollback), restore a kept installation, the two security options (signed commits, ask before the build check) | Local | Tests with throw-away keys and fake releases; nothing goes over the network. |
 | Dashboard discovery of the URTC repositories | In use | The profile workflow installs a pinned revision of this updater and discovers every public repository with a URTC manifest. |
@@ -130,7 +130,7 @@ A unit test, a simulator and a bench result are different claims, and a lighter 
 | Capability | Level | Evidence and limits |
 |---|---|---|
 | Catalogue, brand, README and publication generators; ecosystem check | Local | Unit tests run in CI, also on Windows. |
-| Nightly comparison of all repositories | Local | A workflow exists; it has not run over time yet, which is why the manifest says `scaffolding`. |
+| Nightly comparison of all repositories | Local | A workflow exists and is started by hand; it has not run over time. |
 
 ## Inconsistencies noticed while reading
 

@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Honesty check - what actually runs today:** this repository holds documents and small tools. The tools (the catalogue generator, the brand generator, the README generator, the publication check and the family check) are real and have unit tests that run in CI; the nightly workflow runs them against the other repositories of the family. The documents are written from the READMEs, manifests, changelogs and documents of those repositories as they were read for this version, and a statement that could not be traced to a repository is marked as such. Nothing here is a hardware test: the capability matrix says, for each capability, whether it was only simulated, tested on a computer or run on real hardware, and the firmware repository states that no populated board exists yet.
+**Honesty check - what actually runs today:** this repository holds documents and small tools. The tools (the catalogue generator, the brand generator, the README generator, the publication check and the family check) are real and have unit tests that run in CI; a workflow started by hand runs them against the other repositories of the family. The documents are written from the READMEs, manifests, changelogs and documents of those repositories as they were read for this version, and a statement that could not be traced to a repository is marked as such. Nothing here is a hardware test: the capability matrix says, for each capability, whether it was only simulated, tested on a computer or run on real hardware, and the firmware and the PC tools have only been tried on a bench with a real board, not in daily use.
 
 ---
 
-> **Safety and security status:** this ecosystem is not a certified safety system, and no populated URTC board exists yet. The main bootloader checks firmware images with CRC32 and an Ed25519 record against a table of public keys and holds no secret; official releases are signed with the release image-signing key, while bench builds trust a public development key (`signing_key_kind: dev`), so anyone can produce an image a bench bootloader accepts; nothing has been transmitted to a real board. Read the [security baseline](docs/SECURITY_BASELINE.md) and the [threat model](docs/THREAT_MODEL.md) before relying on any statement here for the safety of a person.
+> **Safety and security status:** this ecosystem is not a certified safety system, and the tool-head board has only been tried on a bench, not in daily use. The main bootloader checks firmware images with CRC32 and an Ed25519 record against a table of public keys and holds no secret; official releases are signed with the release image-signing key, while bench builds trust a public development key (`signing_key_kind: dev`), so anyone can produce an image a bench bootloader accepts; the stop over CAN, several heads on one bus and the tool rack have not been tried on boards. Read the [security baseline](docs/SECURITY_BASELINE.md) and the [threat model](docs/THREAT_MODEL.md) before relying on any statement here for the safety of a person.
 
 ## 📋 At a glance
 
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | --- | :---: | --- |
 | Software | 🟢 | The generators of the catalogue, the brand and the READMEs, and the checks of the publication, the claims and the family, run on a computer; no hardware is involved. |
 | Tests | 🟢 | The test suite passes in the CI, on Linux and on Windows, on every push. |
-| Checks across the family | 🟡 | The nightly run fetches every repository of the family and compares their summary tables, claims and catalogue structure; a stale version in the catalogue is reported but does not fail the night. Simulated nights over a virtual ecosystem exercise the same checks (faults, repairs, releases); nights over real days have not been observed yet. |
+| Checks across the family | 🟡 | The family run, started by hand, fetches every repository of the family and compares their summary tables, claims and catalogue structure; a stale version in the catalogue is reported but does not fail the run. Simulated nights over a virtual ecosystem exercise the same checks (faults, repairs, releases); nights over real days have not been observed yet. |
 | Security documents | 🟡 | The security baseline and the threat model are written from the other repositories as they were read; nobody outside the project has reviewed them. |
 | Documentation | 🟡 | README in eight languages and reference documents; the translations were not reviewed by native speakers. |
 
@@ -150,7 +150,7 @@ URTC-DOCS/
 **Known limits today**
 
 * The security baseline and the threat model are written from the other repositories as they were read; nobody outside the project has reviewed them.
-* The nightly run fetches every repository of the family and compares their summary tables, claims and catalogue structure; a stale version in the catalogue is reported but does not fail the night.
+* The family run, started by hand, fetches every repository of the family and compares their summary tables, claims and catalogue structure; a stale version in the catalogue is reported but does not fail the run.
 * The documents describe software; no hardware is involved and none of the claims about boards has been checked on a board.
 
 **Next**

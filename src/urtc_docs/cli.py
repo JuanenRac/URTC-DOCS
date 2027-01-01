@@ -239,6 +239,10 @@ def check_claims(argv: list[str] | None = None) -> int:
         print(f"CLAIMS=WRITTEN {total} reviewed lines in {data.name}")
         return 0
     reviewed = claims.load_reviewed(data)
+    too_many = claims.over_the_cap(pending_file)
+    if too_many:
+        print(f"CLAIMS=FAIL {too_many}", file=sys.stderr)
+        return 1
     pending = claims.load_pending(pending_file)
     accepted = {name: {**pending.get(name, {}), **reviewed.get(name, {})} for name in set(pending) | set(reviewed)}
     waiting = 0
@@ -334,17 +338,22 @@ def sync_repo_tools(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="sync_repo_tools.py", description="Put the canonical copy of every shared file (files/ of URTC-DEVTOOLS when it is next to this repository, otherwise template/eh3d-repo-template) into the repositories next to this one and, when URTC-DEVTOOLS is next to them, write tools/devtools.lock.json (the version of the set and the SHA-256 of each file). Without --apply it only lists what would change.")
     parser.add_argument("--apply", action="store_true", help="write the files (the line endings of each copy are kept)")
     parser.add_argument("--workspace", help="the folder that holds the repositories (default: the parent of this repository)")
+    parser.add_argument("--overwrite-unsaved", action="store_true", help="with --apply: also write over files that hold changes that are not committed")
     args = parser.parse_args(argv)
     workspace = _workspace(args)
     items = drift.plan_sync(workspace, template_dir=drift.source_dir(workspace))
     items += drift.plan_locks(workspace, items)
     items += drift.plan_locks(workspace, items)
+    skipped = drift.unsaved(items) if args.apply and not args.overwrite_unsaved else []
+    items = [item for item in items if item not in skipped]
+    for item in skipped:
+        print(f"{item.repository}/{item.file}: NOT written, it holds changes that are not committed", file=sys.stderr)
     for item in items:
         print(f"{item.repository}/{item.file}: {'written' if args.apply else 'would be written'}")
     if args.apply:
         drift.apply_sync(items)
-        print(f"SYNC_REPO_TOOLS=DONE {len(items)} file(s) written")
-        return 0
+        print(f"SYNC_REPO_TOOLS=DONE {len(items)} file(s) written, {len(skipped)} left alone")
+        return 1 if skipped else 0
     if items:
         print(f"SYNC_REPO_TOOLS=DIFFERENT {len(items)} file(s) differ from the template (run with --apply)")
         return 1

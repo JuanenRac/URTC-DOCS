@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import difflib
 import re
+import subprocess
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -185,6 +186,19 @@ def plan_sync(workspace: Path, files: tuple[str, ...] = SHARED_FILES, template_d
             if not matches_template(repo.name, raw, canonical, relative):
                 items.append(SyncItem(repo.name, relative, path, render_for(repo.name, canonical, newline, None if relative in VERBATIM_FILES else raw), newline))
     return items
+
+
+def unsaved(items: list[SyncItem]) -> list[SyncItem]:
+    """The items whose file holds changes that are not committed (or is there and not tracked): writing them would lose that work."""
+    found = []
+    for item in items:
+        root = next((folder for folder in item.path.parents if (folder / ".git").exists()), None)
+        if root is None or not item.path.exists():
+            continue
+        status = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", str(item.path)], capture_output=True, text=True)
+        if status.returncode != 0 or status.stdout.strip():
+            found.append(item)
+    return found
 
 
 def apply_sync(items: list[SyncItem]) -> None:

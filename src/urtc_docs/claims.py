@@ -235,9 +235,21 @@ def without(pending: dict[str, dict[str, str]], reviewed: dict[str, dict[str, st
     return result
 
 
+def over_the_cap(path: Path) -> str:
+    """Why the list of sentences that wait is too long ('' when it is not, or when it has no ceiling)."""
+    if not path.is_file():
+        return ""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    waiting, cap = sum(len(entries) for entries in data.get("pending", {}).values()), data.get("cap")
+    return "" if cap is None or waiting <= cap else f"{waiting} sentences wait for a review and the ceiling is {cap}: read some of them before adding more"
+
+
 def save_pending(path: Path, pending: dict[str, dict[str, str]]) -> None:
     about = "Sentences that passed under the older markers and that no person has read next to the code yet. This list only gets shorter."
     body = {"about": about, "pending": {repo: dict(sorted(pending[repo].items())) for repo in sorted(pending)}}
+    waiting = sum(len(entries) for entries in pending.values())
+    previous = json.loads(path.read_text(encoding="utf-8")).get("cap") if path.is_file() else None
+    body["cap"] = waiting if previous is None else min(previous, waiting)
     path.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Point d'honnêteté : ce qui fonctionne réellement aujourd'hui :** ce dépôt contient des documents et de petits outils. Les outils (le générateur du catalogue, celui de la marque, celui des README, la vérification de publication et la vérification de la famille) sont réels et ont des tests unitaires exécutés en CI ; le workflow nocturne les exécute sur les autres dépôts de la famille. Les documents sont écrits à partir des README, manifestes, journaux de modifications et documents de ces dépôts tels qu'ils ont été lus pour cette version, et une affirmation qui n'a pu être reliée à un dépôt est signalée comme telle. Rien ici n'est un test matériel : la matrice des capacités indique, pour chaque capacité, si elle a seulement été simulée, testée sur un ordinateur ou exécutée sur du matériel réel, et le dépôt du firmware indique qu'aucune carte assemblée n'existe encore.
+**Point d'honnêteté : ce qui fonctionne réellement aujourd'hui :** ce dépôt contient des documents et de petits outils. Les outils (le générateur du catalogue, celui de la marque, celui des README, la vérification de publication et la vérification de la famille) sont réels et ont des tests unitaires exécutés en CI ; un workflow lancé à la main les exécute sur les autres dépôts de la famille. Les documents sont écrits à partir des README, manifestes, journaux de modifications et documents de ces dépôts tels qu'ils ont été lus pour cette version, et une affirmation qui n'a pu être reliée à un dépôt est signalée comme telle. Rien ici n'est un test matériel : la matrice des capacités indique, pour chaque capacité, si elle a seulement été simulée, testée sur un ordinateur ou exécutée sur du matériel réel, et le firmware et les outils PC n'ont été essayés que sur un banc avec une vraie carte, pas en usage quotidien.
 
 ---
 
-> **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié et aucune carte URTC assemblée n'existe encore. Le bootloader principal contrôle les images de firmware par CRC32 et un enregistrement Ed25519 face à une table de clés publiques, et ne garde aucun secret ; les versions officielles sont signées avec la clé de signature d'images des versions, tandis que les builds de banc font confiance à une clé publique de développement (`signing_key_kind: dev`), si bien que n'importe qui peut produire une image acceptée par un bootloader de banc ; rien n'a été transmis à une carte réelle. Lisez la [base de sécurité](docs/SECURITY_BASELINE.md) et le [modèle de menaces](docs/THREAT_MODEL.md) avant de vous fier à une affirmation de ce dépôt quant à la sécurité d'une personne.
+> **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié et la carte de la tête n'a été essayée que sur banc, pas en service quotidien. Le bootloader principal contrôle les images de firmware par CRC32 et un enregistrement Ed25519 face à une table de clés publiques, et ne garde aucun secret ; les versions officielles sont signées avec la clé de signature d'images des versions, tandis que les builds de banc font confiance à une clé publique de développement (`signing_key_kind: dev`), si bien que n'importe qui peut produire une image acceptée par un bootloader de banc ; l'arrêt par CAN, plusieurs têtes sur un bus et le râtelier d'outils n'ont pas été essayés sur des cartes. Lisez la [base de sécurité](docs/SECURITY_BASELINE.md) et le [modèle de menaces](docs/THREAT_MODEL.md) avant de vous fier à une affirmation de ce dépôt quant à la sécurité d'une personne.
 
 ## 📋 En un coup d'œil
 
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | --- | :---: | --- |
 | Logiciel | 🟢 | Les générateurs du catalogue, de la marque et des README, et les vérifications de la publication, des affirmations et de la famille, tournent sur un ordinateur ; aucun matériel impliqué. |
 | Tests | 🟢 | La suite de tests passe dans la CI, sous Linux et sous Windows, à chaque push. |
-| Vérifications sur toute la famille | 🟡 | L'exécution de nuit récupère chaque dépôt de la famille et compare leurs tableaux de synthèse, leurs affirmations et la structure du catalogue ; une version périmée dans le catalogue est signalée mais ne fait pas échouer la nuit. Des nuits simulées sur un écosystème virtuel exercent les mêmes vérifications (pannes, réparations, versions) ; des nuits sur de vrais jours n'ont pas encore été observées. |
+| Vérifications sur toute la famille | 🟡 | L'exécution de la famille, lancée à la main, récupère chaque dépôt de la famille et compare leurs tableaux de synthèse, leurs affirmations et la structure du catalogue ; une version périmée dans le catalogue est signalée mais ne fait pas échouer l'exécution. Des nuits simulées sur un écosystème virtuel exercent les mêmes vérifications (pannes, réparations, versions) ; des nuits sur de vrais jours n'ont pas encore été observées. |
 | Documents de sécurité | 🟡 | La base de sécurité et le modèle de menaces sont écrits à partir des autres dépôts tels qu'ils ont été lus ; personne en dehors du projet ne les a relus. |
 | Documentation | 🟡 | README en huit langues et documents de référence ; les traductions n'ont pas été relues par des locuteurs natifs. |
 
@@ -150,7 +150,7 @@ URTC-DOCS/
 **Limites connues aujourd'hui**
 
 * Le socle de sécurité et le modèle de menaces sont écrits à partir des autres dépôts tels qu'ils ont été lus ; personne en dehors du projet ne les a relus.
-* L'exécution de nuit récupère chaque dépôt de la famille et compare leurs tableaux de synthèse, leurs affirmations et la structure du catalogue ; une version périmée dans le catalogue est signalée mais ne fait pas échouer la nuit.
+* L'exécution de la famille, lancée à la main, récupère chaque dépôt de la famille et compare leurs tableaux de synthèse, leurs affirmations et la structure du catalogue ; une version périmée dans le catalogue est signalée mais ne fait pas échouer l'exécution.
 * Les documents décrivent du logiciel ; aucun matériel n'intervient et aucune affirmation sur des cartes n'a été vérifiée sur une carte.
 
 **Ensuite**

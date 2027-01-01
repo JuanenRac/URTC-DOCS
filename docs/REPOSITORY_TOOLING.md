@@ -8,7 +8,7 @@ CC BY-SA 4.0 - see LICENSE.md
 
 # Packaging the shared repository tooling
 
-A design note, not a plan. Whether the structure described under "Proposal" is built is a decision that belongs to the owner of the ecosystem; nothing here is built yet.
+A design note. The shared tools it discusses exist since as the repository URTC-DEVTOOLS (a versioned set with a lock file); the text below is the reasoning as it was written before.
 
 ## What is shared today
 

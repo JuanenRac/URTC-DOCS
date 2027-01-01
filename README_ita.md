@@ -24,11 +24,11 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Verifica di onestà - cosa funziona davvero oggi:** questo repository contiene documenti e piccoli strumenti. Gli strumenti (il generatore del catalogo, quello del marchio, quello dei README, il controllo di pubblicazione e il controllo della famiglia) sono reali e hanno test unitari eseguiti in CI; il workflow notturno li esegue sugli altri repository della famiglia. I documenti sono scritti a partire dai README, manifesti, registri delle modifiche e documenti di quei repository così come sono stati letti per questa versione, e un'affermazione che non si è potuta ricondurre a un repository è segnalata come tale. Nulla qui è un test hardware: la matrice delle capacità dice, per ogni capacità, se è stata solo simulata, provata su un computer o eseguita su hardware reale, e il repository del firmware dichiara che non esiste ancora alcuna scheda assemblata.
+**Verifica di onestà - cosa funziona davvero oggi:** questo repository contiene documenti e piccoli strumenti. Gli strumenti (il generatore del catalogo, quello del marchio, quello dei README, il controllo di pubblicazione e il controllo della famiglia) sono reali e hanno test unitari eseguiti in CI; un workflow avviato a mano li esegue sugli altri repository della famiglia. I documenti sono scritti a partire dai README, manifesti, registri delle modifiche e documenti di quei repository così come sono stati letti per questa versione, e un'affermazione che non si è potuta ricondurre a un repository è segnalata come tale. Nulla qui è un test hardware: la matrice delle capacità dice, per ogni capacità, se è stata solo simulata, provata su un computer o eseguita su hardware reale, e il firmware e gli strumenti per PC sono stati provati solo al banco con una scheda reale, non nell'uso quotidiano.
 
 ---
 
-> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato e non esiste ancora alcuna scheda URTC assemblata. Il bootloader principale controlla le immagini firmware con CRC32 e un record Ed25519 rispetto a una tabella di chiavi pubbliche e non custodisce alcun segreto; le release ufficiali sono firmate con la chiave di firma delle immagini delle release, mentre le build da banco si fidano di una chiave pubblica di sviluppo (`signing_key_kind: dev`), quindi chiunque può produrre un'immagine accettata da un bootloader da banco; nulla è stato trasmesso a una scheda reale. Leggi la [base di sicurezza](docs/SECURITY_BASELINE.md) e il [modello delle minacce](docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
+> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato e la scheda della testa è stata provata solo al banco, non nell'uso quotidiano. Il bootloader principale controlla le immagini firmware con CRC32 e un record Ed25519 rispetto a una tabella di chiavi pubbliche e non custodisce alcun segreto; le release ufficiali sono firmate con la chiave di firma delle immagini delle release, mentre le build da banco si fidano di una chiave pubblica di sviluppo (`signing_key_kind: dev`), quindi chiunque può produrre un'immagine accettata da un bootloader da banco; l'arresto via CAN, più teste su un bus e il portautensili non sono stati provati su schede. Leggi la [base di sicurezza](docs/SECURITY_BASELINE.md) e il [modello delle minacce](docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
 
 ## 📋 In breve
 
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | --- | :---: | --- |
 | Software | 🟢 | I generatori del catalogo, del marchio e dei README, e i controlli della pubblicazione, delle affermazioni e della famiglia, girano su un computer; nessun hardware coinvolto. |
 | Test | 🟢 | La suite di test passa nella CI, su Linux e su Windows, a ogni push. |
-| Controlli su tutta la famiglia | 🟡 | L'esecuzione notturna scarica ogni repository della famiglia e ne confronta le tabelle riassuntive, le affermazioni e la struttura del catalogo; una versione non aggiornata nel catalogo viene segnalata ma non fa fallire la notte. Notti simulate su un ecosistema virtuale esercitano gli stessi controlli (guasti, riparazioni, versioni); notti su giorni reali non sono ancora state osservate. |
+| Controlli su tutta la famiglia | 🟡 | L'esecuzione della famiglia, avviata a mano, scarica ogni repository della famiglia e ne confronta le tabelle riassuntive, le affermazioni e la struttura del catalogo; una versione non aggiornata nel catalogo viene segnalata ma non fa fallire l'esecuzione. Notti simulate su un ecosistema virtuale esercitano gli stessi controlli (guasti, riparazioni, versioni); notti su giorni reali non sono ancora state osservate. |
 | Documenti di sicurezza | 🟡 | La base di sicurezza e il modello delle minacce sono scritti a partire dagli altri repository come sono stati letti; nessuno al di fuori del progetto li ha rivisti. |
 | Documentazione | 🟡 | README in otto lingue e documenti di riferimento; le traduzioni non sono state riviste da madrelingua. |
 
@@ -150,7 +150,7 @@ URTC-DOCS/
 **Limiti noti oggi**
 
 * La base di sicurezza e il modello delle minacce sono scritti a partire dagli altri repository così come sono stati letti; nessuno al di fuori del progetto li ha rivisti.
-* L'esecuzione notturna scarica ogni repository della famiglia e confronta le loro tabelle riassuntive, le affermazioni e la struttura del catalogo; una versione obsoleta nel catalogo viene segnalata ma non fa fallire la notte.
+* L'esecuzione della famiglia, avviata a mano, scarica ogni repository della famiglia e confronta le loro tabelle riassuntive, le affermazioni e la struttura del catalogo; una versione obsoleta nel catalogo viene segnalata ma non fa fallire l'esecuzione.
 * I documenti descrivono software; non interviene hardware e nessuna affermazione sulle schede è stata verificata su una scheda.
 
 **Prossimi passi**

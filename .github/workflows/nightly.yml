@@ -1,12 +1,12 @@
 # =============================================================================
-# URTC-DOCS - the nightly run across the whole ecosystem
+# URTC-DOCS - the run across the whole ecosystem (started by hand)
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 # The CI of one repository only sees that repository. What is written from the others
 # (the project catalogue) and what must agree between them (the shared documentation
-# and version checks) can only be compared with all of them side by side, so every
-# night, and when asked, every repository of the ecosystem is fetched next to this one
+# and version checks) can only be compared with all of them side by side, so when
+# started by hand (no schedule), every repository of the ecosystem is fetched next to this one
 # and the checks are run. A failing night opens (or updates) one issue.
 #
 # The "At a glance" table of every README (version, maturity, stack, target, hardware) is compared with the

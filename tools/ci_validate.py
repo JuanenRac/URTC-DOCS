@@ -187,7 +187,7 @@ def validate_local_markdown_links() -> None:
     """Reject broken relative file links without probing external URLs."""
     broken: list[str] = []
     for markdown_path in ROOT.rglob("*.md"):
-        if any(part in MARKDOWN_EXCLUDED_DIRECTORIES for part in markdown_path.parts):
+        if any(part in MARKDOWN_EXCLUDED_DIRECTORIES for part in markdown_path.relative_to(ROOT).parts):
             continue
         text = markdown_path.read_text(encoding="utf-8", errors="replace")
         for line_number, line in enumerate(text.splitlines(), start=1):

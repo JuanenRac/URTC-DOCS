@@ -1,9 +1,9 @@
 # =============================================================================
-# URTC-DOCS - count the real tests of the whole family (weekly and by hand)
+# URTC-DOCS - count the real tests of the whole family (started by hand)
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# The READMEs state the number of tests that data/glance.json records. Every week (and by hand) every repository of the family is fetched next to
+# The READMEs state the number of tests that data/glance.json records. When started by hand (no schedule) every repository of the family is fetched next to
 # this one and tools/test_count_reader.py measures it with the runner of its suites: pytest and unittest collect the Python tests, vitest runs
 # the web suite, and the host assertions of the firmware repositories are the TEST_ASSERT call sites of tests/test_*.c (data/test_counts_spec.json
 # says which suites a documented number adds up). The report is kept as the artifact `test-counts`, the exact numbers are written into
@@ -111,7 +111,7 @@ jobs:
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$branch"
           if [ -z "$(gh pr list --repo "${{ github.repository }}" --head "$branch" --json number --jq '.[0].number')" ]; then
             if ! gh pr create --repo "${{ github.repository }}" --head "$branch" --base main --title "Record the test counts measured by the runners" \
-              --body "The weekly count of the tests of the family changed data/glance.json: the numbers come from the runners of each suite. The READMEs of the other repositories are regenerated from this file afterwards."; then
+              --body "The count of the tests of the family changed data/glance.json: the numbers come from the runners of each suite. The READMEs of the other repositories are regenerated from this file afterwards."; then
               # The repository may not allow Actions to open pull requests: the branch is pushed, so say where to open it.
               title="Measured test counts are ready for a pull request"
               existing=$(gh issue list --repo "${{ github.repository }}" --state open --search "${title} in:title" --json number --jq '.[0].number')

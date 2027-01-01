@@ -28,7 +28,7 @@ The firmware is a fourth reader of the same prose, in C. The two bootloaders and
 
 These figures come from a text scan of `CAN_ID_*` constants and of the `ID:` headers of `CANBUS.TXT`; they are a sketch of the situation, not a measurement of correctness.
 
-* The reference has 85 `ID:` headers. The three implementations define 38 (FLASHER), 55 (TESTER) and 82 (WEB-STUDIO) distinct identifiers. Nine identifiers are defined by all three; 29 (the bootloader and slave range) by FLASHER and WEB-STUDIO only; TESTER and WEB-STUDIO share 44 that FLASHER does not carry.
+* When this note was written the reference had 85 `ID:` headers (it has more today). The three implementations define 38 (FLASHER), 55 (TESTER) and 82 (WEB-STUDIO) distinct identifiers. Nine identifiers are defined by all three; 29 (the bootloader and slave range) by FLASHER and WEB-STUDIO only; TESTER and WEB-STUDIO share 44 that FLASHER does not carry.
 * **Two identifiers of the reference, `0x220` and `0x221` (generic read and write of a slave application register), are defined by none of the three.**
 * **`0x243`** (basic-mode reading of the functional testing head) is defined by TESTER and WEB-STUDIO and documented in the reference only inside prose and in the summary list at the end, not under an `ID:` header. A scan that trusts the headers misses it.
 * **The magic payloads are written out in several places.** The bootloader-entry value appears as a literal in two places of `flasher_protocol.py` (main board and slave) and as a named constant in WEB-STUDIO; the downgrade value is a literal in FLASHER and a named constant in WEB-STUDIO; the saved-state erase value is a named constant in all three. At the time of reading the values agree.

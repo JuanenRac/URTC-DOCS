@@ -95,7 +95,11 @@ for directory in "$ROOT"/URTC "$ROOT"/URTC-*; do
   run_untouched "$name" "$directory" "$PYTHON" tools/ci_validate.py
 done
 if [[ "$checked" -eq 0 ]]; then
-  report "family" SKIP "no repository of the ecosystem was found next to this one"
+  if [[ "${URTC_CHECK_ALL_ALONE:-0}" == "1" ]]; then
+    report "family" SKIP "no repository of the ecosystem was found next to this one"
+  else
+    report "family" FAIL "no repository of the ecosystem was found next to this one (URTC_CHECK_ALL_ALONE=1 checks this one alone)"
+  fi
 fi
 
 # 2. this repository: its own validation, the generated documents and the unit tests

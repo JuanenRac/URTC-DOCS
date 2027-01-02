@@ -45,6 +45,9 @@ def test_the_table_has_the_rows_the_facts_allow():
     assert "| Target |" not in library
     assert "| Target | A microcontroller" in glance.render_section("en", make_manifest("X"), {"hardware": "not_run", "target": "board"})
     assert "| Target |" not in glance.render_section("en", make_manifest("X"), {"hardware": "not_run", "target": None})
+    # a repository says in its own words what was tried; without a note the sentence of the level is written
+    note = {code: f"Tried a | b ({code})" for code in glance.LABELS}
+    assert "| On real hardware | Tried a \\| b (en) |" in glance.render_section("en", make_manifest("X"), {"hardware": "bench", "hardware_note": note})
 
 
 def test_the_stack_comes_from_the_manifest_and_a_pipe_cannot_break_the_table():

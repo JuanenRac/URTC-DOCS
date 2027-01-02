@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The At a glance data states the current test counts of the family and what was tried with a real board, in the words each repository uses (new optional `hardware_note` per repository, one text per language).
+- `publication_check.py` and `check_all.sh` fail when they find no repository to look at, instead of passing; `--allow-no-repositories` and `URTC_CHECK_ALL_ALONE=1` accept that on purpose.
 - The safety documents say which outputs the communication watchdog stops and which it does not, describe the signed downgrade order and the strict default of the updater, follow the first path with today's signature record, and state the bench trial of the tool head; the texts no longer present family runs started by hand as nightly or weekly, and the catalogue and capability matrix are up to date.
 - The publication check reads long lines in pieces, names unreadable files and fails when git fails; checks exclude folders by their place inside the repository; the synchroniser leaves files with uncommitted work; the sentences that wait for a review have a ceiling that only goes down; a simulator counts only when a workflow runs it and a missing clone keeps its facts; `bump.py --dry-run` shows the next version; the repository declares its build check and the template lists every shared file.
 

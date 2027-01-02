@@ -283,12 +283,16 @@ def publication_check(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-history", action="store_true", help="accepted for compatibility: the history scan is off unless --history is given")
     parser.add_argument("--ref", help="only the history that this branch reaches")
     parser.add_argument("--workspace", help="the folder that holds the repositories")
+    parser.add_argument("--allow-no-repositories", action="store_true", help="answer SKIP instead of failing when no repository is found, so that nothing was looked at")
     args = parser.parse_args(argv)
     workspace = Path(args.workspace).resolve() if args.workspace else family.workspace_of(REPO)
     repos = [workspace / name for name in args.repositories] if args.repositories else publication.family_repos(workspace)
     if not repos:
-        print("PUBLICATION_CHECK=SKIP no repository was found")
-        return 0
+        if args.allow_no_repositories:
+            print("PUBLICATION_CHECK=SKIP no repository was found")
+            return 0
+        print("PUBLICATION_CHECK=FAIL no repository was found, so nothing was checked (--allow-no-repositories accepts that)")
+        return 1
     blocked = 0
     for repo in repos:
         findings = publication.check_repo(repo, history=args.history and not args.no_history, ref=args.ref)

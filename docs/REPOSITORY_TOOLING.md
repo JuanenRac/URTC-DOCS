@@ -20,7 +20,7 @@ Every repository of the family carries a copy of the same small set of tools. Th
 | Pictures | `tools/_readme_svg.py`, `tools/make_architecture.py`, `tools/make_structure.py` | The architecture and repository-structure drawings, generated from `docs/architecture.json` and `docs/structure.json`. |
 | Scripts | `tools/build_test.py`, `tools/pretty_run.py`, `bump_manifest_version.py` | The non-versioning build check, the live panel of the build and test scripts, and the version bump of the manifest. |
 
-`tools/sync_repo_tools.py` copies them from the template (`template/eh3d-repo-template`) into the repositories and `tools/check_repo_tools.py` fails when a copy differs from the template, so a copy cannot drift without being noticed. The copies are identical on purpose: each repository is built and checked on its own, in CI, with nothing but its own checkout.
+`tools/sync_repo_tools.py` copies them from `files/` of URTC-DEVTOOLS into the repositories and `tools/check_repo_tools.py` fails when a copy differs from that source, so a copy cannot drift without being noticed. The copies are identical on purpose: each repository is built and checked on its own, in CI, with nothing but its own checkout.
 
 ## What is wrong with copies
 
@@ -50,11 +50,10 @@ This keeps what works (a repository stands alone), and adds what is missing (a v
 
 ## What exists now
 
-The repository `URTC-DEVTOOLS` holds the files of `SHARED_FILES` under `files/`, with the version of the repository as the version of the set and its own changelog. `tools/sync_repo_tools.py` writes `tools/devtools.lock.json` (the format is in the documentation of that repository) and `tools/check_repo_tools.py` compares it with the files and with the version of the set. The template of this repository (`template/eh3d-repo-template`) is still the source the synchroniser reads; the two are compared by a test of URTC-DEVTOOLS when both are next to each other. When URTC-DEVTOOLS is next to the repositories, `check_repo_tools.py` also compares each copy with its canonical files (an edit whose lock was written again afterwards is found) and counts the repositories listed under `expected_repositories` in its registry that carry no lock; that is a note by default (`--allow-missing-lock`, kept for one version) and a failure with `--no-allow-missing-lock`. No other repository has taken the lock yet, and the copies shared with the sister ecosystems have not moved.
+The repository `URTC-DEVTOOLS` holds the files of `SHARED_FILES` under `files/`, with the version of the repository as the version of the set and its own changelog. `tools/sync_repo_tools.py` writes `tools/devtools.lock.json` (the format is in the documentation of that repository) and `tools/check_repo_tools.py` compares it with the files and with the version of the set. This repository keeps no copy of its own: without URTC-DEVTOOLS next to it the synchroniser fails and writes nothing.
 
 ## Not decided
 
-* Whether the tools repository is public or stays inside the template repository as a folder with a version.
 * Whether the lock replaces the comparison with the template or is checked next to it.
 * The date at which the shared copies of the sister ecosystems are moved.
 

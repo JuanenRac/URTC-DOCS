@@ -122,19 +122,17 @@ def test_a_sync_plan_lists_only_the_copies_that_differ_and_keeps_their_line_endi
     assert drift.plan_sync(ws, ("tools/_x.py",), template) == []
 
 
-def test_the_real_template_covers_every_shared_file():
-    for relative in set(drift.SHARED_FILES) - drift.NOT_IN_TEMPLATE:
-        assert drift.template_text(relative) is not None, relative
-    # and the other way round: a file of the template that is not listed is compared nowhere and a synchronisation drops it from the locks
-    kept = {path.relative_to(drift.TEMPLATE_DIR).as_posix() for path in drift.TEMPLATE_DIR.rglob("*") if path.is_file() and "__pycache__" not in path.parts}
-    assert kept - {"TEMPLATE.md"} <= set(drift.SHARED_FILES)
-    assert (drift.TEMPLATE_DIR / "TEMPLATE.md").is_file()
+def test_a_sync_without_urtc_devtools_fails_and_writes_nothing(tmp_path, capsys):
+    ws = tmp_path / "ws"
+    ws.mkdir()
+    _workspace(ws, {"URTC-A": "# URTC-A\nprint(0)\n"})
+    assert cli.sync_repo_tools(["--workspace", str(ws), "--apply"]) == 1
+    assert "SYNC_REPO_TOOLS=FAIL" in capsys.readouterr().err
+    assert (ws / "URTC-A" / "tools" / "_x.py").read_text(encoding="utf-8") == "# URTC-A\nprint(0)\n"
 
 
-def test_the_profile_path_check_is_a_shared_file_with_its_template_copy():
+def test_the_profile_path_check_is_a_shared_file():
     assert "tools/_profile_paths.py" in drift.SHARED_FILES
-    text = drift.template_text("tools/_profile_paths.py")
-    assert text is not None and "<REPO> - tools/_profile_paths.py" in text
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -241,7 +239,7 @@ def test_the_check_command_reports_the_lock_problems(tmp_path, capsys):
 
 
 def test_the_source_of_the_shared_files_is_urtc_devtools_when_it_is_next_to_the_repositories(tmp_path):
-    assert drift.source_dir(tmp_path) == drift.TEMPLATE_DIR
+    assert drift.source_dir(tmp_path) is None
     (tmp_path / "URTC-DEVTOOLS" / "files").mkdir(parents=True)
     assert drift.source_dir(tmp_path) == tmp_path / "URTC-DEVTOOLS" / "files"
 

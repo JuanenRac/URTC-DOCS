@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "data/ template/ tests/ brand/ images/ .github/",
+      "name": "data/ tests/ brand/ images/ .github/",
       "kind": "group",
       "span": 3,
       "columns": 2,
@@ -188,19 +188,6 @@
             "zh": "速览中的数字和已审阅的声明",
             "ja": "ひと目での数値と確認済みの主張",
             "pt": "os números de Num relance e as afirmações revistas"
-          }
-        },
-        {
-          "name": "template/",
-          "desc": {
-            "en": "the canonical copy of the files every repository shares",
-            "es": "la copia canónica de los archivos que comparten todos los repositorios",
-            "de": "die kanonische Kopie der Dateien, die alle Repositorys teilen",
-            "fr": "la copie canonique des fichiers que partagent tous les dépôts",
-            "it": "la copia canonica dei file che ogni repository condivide",
-            "zh": "各仓库共用文件的标准副本",
-            "ja": "全リポジトリが共有するファイルの正本",
-            "pt": "a cópia canónica dos ficheiros que todos os repositórios partilham"
           }
         },
         {

@@ -67,17 +67,16 @@
       ]
     },
     {
-      "id": "tmpl",
+      "id": "sync",
       "column": 1,
       "level": "contract",
-      "title": "template/",
+      "title": "shared files",
       "lines": [
-        "the canonical copy of the files",
-        "every repository shares, and",
-        "the tool that puts it in place"
+        "the synchroniser of the shared",
+        "files, whose canonical copy",
+        "lives in URTC-DEVTOOLS"
       ],
       "code": [
-        "template/eh3d-repo-template",
         "tools/sync_repo_tools.py"
       ]
     },
@@ -105,7 +104,7 @@
       "lines": [
         "its At a glance table and its",
         "shared files, written from here",
-        "and checked by a run started by hand"
+        "checked by a run started by hand"
       ]
     },
     {
@@ -148,7 +147,7 @@
       "level": "tested"
     },
     {
-      "from": "tmpl",
+      "from": "sync",
       "to": "out",
       "level": "tested"
     }

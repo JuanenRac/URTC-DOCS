@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The old repository template is gone:** the canonical copy of the shared files is only `files/` of URTC-DEVTOOLS. `sync_repo_tools.py` fails and writes nothing when that repository is not next to the others, the check of the copies then compares them with each other, and the virtual ecosystem of the simulation writes its own stand-ins.
+
 - The copies of the shared tools of URTC-DEVTOOLS are current: a check that did not run is not a pass (`build-test` ends with 75), a git that never answers no longer hangs the check of the translations, and the manifest facts read the CI workflows better.
 - The template of the repository files is the same set as `files/` of URTC-DEVTOOLS again.
 - The At a glance data states the current test counts of the family and what was tried with a real board, in the words each repository uses (new optional `hardware_note` per repository, one text per language).

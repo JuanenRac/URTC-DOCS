@@ -60,6 +60,11 @@ class ValidationDouble:
         return subprocess.CompletedProcess(command, 0, stdout=f"CI_VALIDATION=PASS project={name}\n", stderr="")
 
 
+def _stand_in(relative: str) -> str:
+    """What the virtual URTC-DEVTOOLS holds for a shared file; a verbatim file names no repository."""
+    return f"# {relative}\n" if relative in drift.VERBATIM_FILES else f"# <REPO> - {relative}\n"
+
+
 class VirtualEcosystem:
     def __init__(self, root: Path, names: tuple[str, ...] = DEFAULT_NAMES) -> None:
         self.root = root
@@ -100,11 +105,9 @@ class VirtualEcosystem:
         (repo / "tools" / "ci_validate.py").write_text("print('CI_VALIDATION=PASS')\n", encoding="utf-8", newline="\n")
         (repo / ".git").mkdir(exist_ok=True)
         for relative in drift.SHARED_FILES:
-            canonical = drift.template_text(relative)
-            if canonical is not None:
-                target = repo / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(drift.render_for(name, canonical), encoding="utf-8", newline="\n")
+            target = repo / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(drift.render_for(name, _stand_in(relative)), encoding="utf-8", newline="\n")
 
     def _write_version_files(self, name: str, version: str) -> None:
         repo = self.repo(name)
@@ -122,21 +125,22 @@ class VirtualEcosystem:
         path.write_text(catalog.render(current, self.manifests()), encoding="utf-8", newline="\n")
 
     def take_the_set(self) -> None:
-        """What sync_repo_tools.py --apply does: the shared copies from the template and the lock of every repository, with the real planner."""
-        items = drift.plan_sync(self.root, template_dir=drift.TEMPLATE_DIR)
+        """What sync_repo_tools.py --apply does: the shared copies from URTC-DEVTOOLS and the lock of every repository, with the real planner."""
+        self._publish_canonical()
+        items = drift.plan_sync(self.root, template_dir=self._canonical_dir())
         items += drift.plan_locks(self.root, items)
         items += drift.plan_locks(self.root, items)
         drift.apply_sync(items)
-        self._publish_canonical()
+
+    def _canonical_dir(self) -> Path:
+        return self.repo("URTC-DEVTOOLS") / "files"
 
     def _publish_canonical(self) -> None:
         """URTC-DEVTOOLS holds the canonical files (``files/``) and says which repositories must carry a lock (its registry), as the real one does."""
         for relative in drift.SHARED_FILES:
-            source = drift.TEMPLATE_DIR / relative
-            if source.is_file():
-                target = self.repo("URTC-DEVTOOLS") / "files" / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(source.read_bytes())
+            target = self._canonical_dir() / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(_stand_in(relative), encoding="utf-8", newline="\n")
         registry = self.repo("URTC-DEVTOOLS") / "tools" / "tooling_registry.json"
         registry.parent.mkdir(parents=True, exist_ok=True)
         registry.write_text(json.dumps({"schema": 1, "expected_repositories": sorted(self.names), "files": []}, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -221,7 +225,7 @@ class VirtualEcosystem:
         if not ok:
             report.advisories.append(f"catalogue versions: {message}")
 
-        found, count = drift.check_workspace(self.root, template_dir=drift.TEMPLATE_DIR)
+        found, count = drift.check_workspace(self.root, template_dir=self._canonical_dir())
         report.failures += [f"shared copy {item.repository}/{item.file}: {item.detail}" for item in found]
         lock_problems, _locked = devtools_lock.check_workspace(self.root, repos, drift.SHARED_FILES)
         report.failures += [f"lock {repository}: {problem}" for repository, problem in lock_problems]

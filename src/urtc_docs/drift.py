@@ -51,9 +51,6 @@ _PLACEHOLDER = "<REPO>"
 # them ("URTC" in a list of families) is text, not the name of a repository, so it is not turned into the placeholder.
 VERBATIM_FILES = frozenset({"bump_manifest_version.py", "tools/universal_readme_check.py", "tools/sync_manifests.py"})
 
-# Shared files that only the set of URTC-DEVTOOLS carries: the template kept here (for the repositories of the other ecosystem) does not have them.
-NOT_IN_TEMPLATE = frozenset({"tools/sync_manifests.py"})
-
 
 @dataclass(frozen=True)
 class Drift:
@@ -123,22 +120,19 @@ def check_workspace(workspace: Path, files: tuple[str, ...] = SHARED_FILES, temp
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# The template: one canonical copy of each shared file, written once here and put into every repository.
+# The canonical copy of each shared file is kept once, in ``files/`` of URTC-DEVTOOLS, and put into every repository.
 # ---------------------------------------------------------------------------------------------------------------
-TEMPLATE_NAME = "eh3d-repo-template"
-TEMPLATE_DIR = Path(__file__).resolve().parents[2] / "template" / TEMPLATE_NAME
-
-
-def source_dir(workspace: Path) -> Path:
-    """Where the canonical files come from: ``files/`` of URTC-DEVTOOLS when that repository is next to the others (it is the source of the set),
-    otherwise the template kept here, which only stays so that this repository can check itself alone (for example in CI)."""
+def source_dir(workspace: Path) -> Path | None:
+    """``files/`` of URTC-DEVTOOLS, the source of the set, or None when that repository is not next to the others."""
     devtools = workspace / "URTC-DEVTOOLS" / "files"
-    return devtools if devtools.is_dir() else TEMPLATE_DIR
+    return devtools if devtools.is_dir() else None
 
 
-def template_text(relative: str, template_dir: Path | None = None) -> str | None:
-    """The canonical text of a shared file (the name of the repository written as <REPO>), or None when the template has none."""
-    path = (template_dir or TEMPLATE_DIR) / relative
+def template_text(relative: str, template_dir: Path | None) -> str | None:
+    """The canonical text of a shared file (the name of the repository written as <REPO>), or None when there is no source or it has no such file."""
+    if template_dir is None:
+        return None
+    path = template_dir / relative
     return path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.is_file() else None
 
 

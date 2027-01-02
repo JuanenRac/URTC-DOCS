@@ -156,7 +156,7 @@ def test_a_week_of_nights_with_a_release_a_slip_and_a_repair(eco):
 
 
 def test_the_shared_copies_of_a_new_ecosystem_are_the_template(eco):
-    found, count = drift.check_workspace(eco.root, template_dir=drift.TEMPLATE_DIR)
+    found, count = drift.check_workspace(eco.root, template_dir=eco.root / "URTC-DEVTOOLS" / "files")
     assert found == []
     assert count == len(eco.names)
 

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The copies of the shared tools of URTC-DEVTOOLS are current: a check that did not run is not a pass (`build-test` ends with 75), a git that never answers no longer hangs the check of the translations, and the manifest facts read the CI workflows better.
+- The template of the repository files is the same set as `files/` of URTC-DEVTOOLS again.
 - The At a glance data states the current test counts of the family and what was tried with a real board, in the words each repository uses (new optional `hardware_note` per repository, one text per language).
 - `publication_check.py` and `check_all.sh` fail when they find no repository to look at, instead of passing; `--allow-no-repositories` and `URTC_CHECK_ALL_ALONE=1` accept that on purpose.
 - The safety documents say which outputs the communication watchdog stops and which it does not, describe the signed downgrade order and the strict default of the updater, follow the first path with today's signature record, and state the bench trial of the tool head; the texts no longer present family runs started by hand as nightly or weekly, and the catalogue and capability matrix are up to date.

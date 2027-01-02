@@ -13,14 +13,14 @@
     "URTC-COMMON": {
       "hardware": "simulated",
       "tests": {
-        "count": 3913,
+        "count": 3969,
         "method": "exact"
       }
     },
     "URTC-DEVTOOLS": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 343,
+        "count": 346,
         "command": "python -m unittest discover -s tests",
         "method": "exact"
       }

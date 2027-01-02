@@ -63,8 +63,10 @@ def test_make_brand_and_readmes_check_this_repository(capsys):
     assert "BRAND=PASS" in out and "READMES=PASS" in out
 
 
-def test_publication_check_on_an_empty_workspace_is_a_skip(tmp_path, capsys):
-    assert cli.publication_check(["--workspace", str(tmp_path)]) == 0
+def test_publication_check_that_found_nothing_to_look_at_fails_unless_it_is_accepted(tmp_path, capsys):
+    assert cli.publication_check(["--workspace", str(tmp_path)]) == 1
+    assert "PUBLICATION_CHECK=FAIL" in capsys.readouterr().out
+    assert cli.publication_check(["--workspace", str(tmp_path), "--allow-no-repositories"]) == 0
     assert "PUBLICATION_CHECK=SKIP" in capsys.readouterr().out
 
 
@@ -136,6 +138,9 @@ def test_shell_scripts_have_valid_syntax():
 
 
 def test_scripts_never_close_the_window_on_their_own():
+    # check_all fails when it found no repository, unless it is asked to go on alone
+    text = (REPO / "tools/check_all.sh").read_text(encoding="utf-8")
+    assert re.search(r'URTC_CHECK_ALL_ALONE:-0\}" == "1".*\n\s+report "family" SKIP.*\n\s+else\n\s+report "family" FAIL', text)
     for script in ("build.sh", "build-test.sh", "run.sh"):
         text = (REPO / script).read_text(encoding="utf-8")
         assert "read -r" in text, script

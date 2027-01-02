@@ -4,9 +4,9 @@
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 403,
+        "count": 425,
         "command": "python -m unittest discover -s tests",
-        "also_c_suites": 89,
+        "also_c_suites": 90,
         "method": "exact"
       }
     },
@@ -20,7 +20,7 @@
     "URTC-DEVTOOLS": {
       "hardware": "not_applicable",
       "tests": {
-        "count": 338,
+        "count": 343,
         "command": "python -m unittest discover -s tests",
         "method": "exact"
       }
@@ -32,32 +32,62 @@
       }
     },
     "URTC-FLASHER": {
-      "hardware": "simulated",
+      "hardware": "bench",
       "tests": {
-        "count": 1379,
+        "count": 1387,
         "command": "python -m pytest tests -q"
+      },
+      "hardware_note": {
+        "en": "Tried on a bench with a real board over USB-CAN; the changes made since then are tested only with fakes or a simulator",
+        "es": "Probado en banco con una placa real por USB-CAN; los cambios posteriores solo están probados con dobles de prueba o un simulador",
+        "de": "Am Prüfplatz mit einer echten Platine über USB-CAN erprobt; spätere Änderungen sind nur mit Attrappen oder einem Simulator getestet",
+        "fr": "Essayé au banc avec une vraie carte en USB-CAN ; les changements faits depuis ne sont testés qu'avec des doubles ou un simulateur",
+        "it": "Provato al banco con una scheda reale via USB-CAN; le modifiche successive sono provate solo con test double o un simulatore",
+        "ja": "USB-CAN で実際のボードを使ったベンチ試験を実施済み。それ以降の変更は模擬部品またはシミュレーターでのみ試験しています",
+        "zh": "已通过 USB-CAN 用真实板卡做过台架试验；此后的改动仅用模拟对象或仿真器测试",
+        "pt": "Testado em bancada com uma placa real por USB-CAN; as alterações feitas depois só foram testadas com dublês ou um simulador"
       }
     },
     "URTC-GATEWAY": {
-      "hardware": "simulated",
+      "hardware": "bench",
       "tests": {
-        "count": 544,
+        "count": 569,
         "method": "exact"
+      },
+      "hardware_note": {
+        "en": "Tried on a bench with a real board over USB-CAN; the changes made since then are tested only with fakes or a simulator",
+        "es": "Probado en banco con una placa real por USB-CAN; los cambios posteriores solo están probados con dobles de prueba o un simulador",
+        "de": "Am Prüfplatz mit einer echten Platine über USB-CAN erprobt; spätere Änderungen sind nur mit Attrappen oder einem Simulator getestet",
+        "fr": "Essayé au banc avec une vraie carte en USB-CAN ; les changements faits depuis ne sont testés qu'avec des doubles ou un simulateur",
+        "it": "Provato al banco con una scheda reale via USB-CAN; le modifiche successive sono provate solo con test double o un simulatore",
+        "ja": "USB-CAN で実際のボードを使ったベンチ試験を実施済み。それ以降の変更は模擬部品またはシミュレーターでのみ試験しています",
+        "zh": "已通过 USB-CAN 用真实板卡做过台架试验；此后的改动仅用模拟对象或仿真器测试",
+        "pt": "Testado em bancada com uma placa real por USB-CAN; as alterações feitas depois só foram testadas com dublês ou um simulador"
       }
     },
     "URTC-SMART-RACK": {
       "hardware": "not_run",
       "target": "board",
       "tests": {
-        "count": 811,
+        "count": 816,
         "method": "exact"
       }
     },
     "URTC-TESTER": {
-      "hardware": "simulated",
+      "hardware": "bench",
       "tests": {
-        "count": 1491,
+        "count": 1501,
         "command": "python -m pytest -q"
+      },
+      "hardware_note": {
+        "en": "Tried on a bench with a real board over USB-CAN; the changes made since then are tested only with fakes or a simulator",
+        "es": "Probado en banco con una placa real por USB-CAN; los cambios posteriores solo están probados con dobles de prueba o un simulador",
+        "de": "Am Prüfplatz mit einer echten Platine über USB-CAN erprobt; spätere Änderungen sind nur mit Attrappen oder einem Simulator getestet",
+        "fr": "Essayé au banc avec une vraie carte en USB-CAN ; les changements faits depuis ne sont testés qu'avec des doubles ou un simulateur",
+        "it": "Provato al banco con una scheda reale via USB-CAN; le modifiche successive sono provate solo con test double o un simulatore",
+        "ja": "USB-CAN で実際のボードを使ったベンチ試験を実施済み。それ以降の変更は模擬部品またはシミュレーターでのみ試験しています",
+        "zh": "已通过 USB-CAN 用真实板卡做过台架试验；此后的改动仅用模拟对象或仿真器测试",
+        "pt": "Testado em bancada com uma placa real por USB-CAN; as alterações feitas depois só foram testadas com dublês ou um simulador"
       }
     },
     "URTC-UPDATER": {
@@ -76,11 +106,21 @@
       }
     },
     "URTC-WEB-STUDIO": {
-      "hardware": "simulated",
+      "hardware": "bench",
       "target": "browser",
       "tests": {
-        "count": 1990,
+        "count": 2085,
         "command": "npm test"
+      },
+      "hardware_note": {
+        "en": "Tried on a real board by the maintainer: connection and readings, tool control and firmware update; later changes are covered by tests only",
+        "es": "Probado en una placa real por el responsable: conexión y lecturas, control de herramientas y grabación de firmware; los cambios posteriores solo tienen tests",
+        "de": "Vom Maintainer an einer echten Platine erprobt: Verbindung und Messwerte, Werkzeugsteuerung und Firmware-Update; spätere Änderungen sind nur durch Tests abgedeckt",
+        "fr": "Essayé sur une vraie carte par le mainteneur : connexion et lectures, contrôle des outils et mise à jour du firmware ; les changements ultérieurs ne sont couverts que par des tests",
+        "it": "Provato su una scheda reale dal manutentore: connessione e letture, controllo degli utensili e aggiornamento del firmware; le modifiche successive sono coperte solo dai test",
+        "ja": "メンテナーが実際のボードで試用：接続と読み取り、ツール制御、ファームウェア更新。その後の変更はテストのみで確認",
+        "zh": "维护者已在真实板卡上试用：连接与读取、工具控制和固件升级；之后的改动仅由测试覆盖",
+        "pt": "Experimentado numa placa real pelo responsável: ligação e leituras, controlo de ferramentas e atualização de firmware; as alterações posteriores só têm testes"
       }
     }
   }

@@ -300,6 +300,9 @@ def load_data(path: Path) -> dict[str, dict]:
     if not isinstance(repos, dict):
         raise GlanceError(f"{path}: 'repos' must be an object")
     for name, entry in repos.items():
+        note = entry.get("hardware_note")
+        if note is not None and not (isinstance(note, dict) and set(note) == set(LABELS) and all(isinstance(v, str) and v.strip() for v in note.values())):
+            raise GlanceError(f"{name}: 'hardware_note' must be absent or hold a text for each of {', '.join(LABELS)}")
         if entry.get("hardware") not in HARDWARE_KEYS:
             raise GlanceError(f"{name}: 'hardware' must be one of {', '.join(HARDWARE_KEYS)}")
         if entry.get("target") not in (None, *TARGET_KEYS):
@@ -349,7 +352,8 @@ def render_section(code: str, manifest: dict, entry: dict) -> str:
     key = target_key(manifest, entry)
     if key:
         rows.append((labels["target"], TARGETS[code][key]))
-    rows.append((labels["hardware"], HARDWARE[code][entry["hardware"]]))
+    note = entry.get("hardware_note")    # what was tried, in the words of the repository; without it the standard sentence of the level
+    rows.append((labels["hardware"], _cell(note[code]) if note else HARDWARE[code][entry["hardware"]]))
     lines = [f"## 📋 {labels['heading']}", "", "| | |", "|---|---|"]
     lines += [f"| {name} | {value} |" for name, value in rows]
     lines.append("")
